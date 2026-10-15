@@ -25,13 +25,37 @@ export async function GET() {
           '[]'::json
         ) AS quiz_answer_options
       FROM "quiz_questions" q
-      LEFT JOIN "quiz_answer_options" o ON o.question_id = q.id
+      LEFT JOIN (
+        SELECT DISTINCT ON (question_id, lower(regexp_replace(trim(option_text), '\\s+', ' ', 'g')))
+          id,
+          question_id,
+          option_text,
+          option_value,
+          order_index
+        FROM "quiz_answer_options"
+        ORDER BY
+          question_id,
+          lower(regexp_replace(trim(option_text), '\\s+', ' ', 'g')),
+          order_index ASC,
+          created_at ASC NULLS LAST,
+          id ASC
+      ) o ON o.question_id = q.id
       GROUP BY q.id, q.question_text, q.question_type, q.order_index, q.is_required
       ORDER BY q.order_index ASC
     `);
 
     const intro = introResult.rows[0] ?? null;
-    const questions = questionResult.rows;
+    const questions = questionResult.rows.map((question) => ({
+      ...question,
+      quiz_answer_options: Array.from(
+        new Map(
+          (question.quiz_answer_options ?? []).map((option: { id: string; option_text: string; option_value: string; order_index: number }) => [
+            option.id || `${option.option_value}:${option.option_text.trim().toLowerCase()}`,
+            option,
+          ]),
+        ).values(),
+      ),
+    }));
 
     return NextResponse.json({
       intro: intro || {
