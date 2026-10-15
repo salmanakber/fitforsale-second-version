@@ -1,0 +1,1895 @@
+{
+  "title": "Fit For Sale Questionnaire (FSQC)",
+  "source_file": "Fit4Sale_embedded_Excel_1.xlsx",
+  "language": "de-CH",
+  "description": "Structured extraction of the main questionnaire sheet. German wording and answer labels are preserved as found in the workbook.",
+  "scoring": {
+    "option_scores": [
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "meaning": "Each option label is mapped to the score shown in the original spreadsheet columns C–H. The label “keine Angabe” is mapped to -3. Confirm scoring rules with the owner before production."
+  },
+  "sections": [
+    "Emotionale Bereitschaft",
+    "Fitness des Unternehmens",
+    "Finanzen"
+  ],
+  "questions": [
+    {
+      "id": "FSQC-001",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 10,
+      "section": "Emotionale Bereitschaft",
+      "category": null,
+      "question": "Wenn Sie in die Zukunft blicken: Was ist Ihre zeitliche Vorstellung wann Ihre Nachfolge geregelt sein sollte?",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "> 4 J"
+        },
+        {
+          "score": -1,
+          "label": "3-4 J"
+        },
+        {
+          "score": 0,
+          "label": "2-3 J"
+        },
+        {
+          "score": 1,
+          "label": "1-2 J"
+        },
+        {
+          "score": 2,
+          "label": "sofort"
+        }
+      ],
+      "weight": 0.2,
+      "benchmark_score": 1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-002",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 11,
+      "section": "Emotionale Bereitschaft",
+      "category": null,
+      "question": "Wie lange möchten Sie anschliessend noch eine Rolle im Betrieb einnehmen?",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "lange"
+        },
+        {
+          "score": -1,
+          "label": "2-3 J"
+        },
+        {
+          "score": 0,
+          "label": "abhängig von Lösung"
+        },
+        {
+          "score": 1,
+          "label": "1-2 J"
+        },
+        {
+          "score": 2,
+          "label": "weniger, als 1 J"
+        }
+      ],
+      "weight": 0.1,
+      "benchmark_score": 1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-003",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 12,
+      "section": "Emotionale Bereitschaft",
+      "category": null,
+      "question": "Welche Aktivitäten haben Sie für die Zeit nach einer Weitergabe geplant (können Businessthemen wie Hobbys etc. sein)",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "keine Ahnung"
+        },
+        {
+          "score": -1,
+          "label": "wage Ideen"
+        },
+        {
+          "score": 0,
+          "label": "Ideen da, noch nicht konkret"
+        },
+        {
+          "score": 1,
+          "label": "skizziert Ideen"
+        },
+        {
+          "score": 2,
+          "label": "hat klare Pläne/ Vorstellungen"
+        }
+      ],
+      "weight": 0.15,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-004",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 13,
+      "section": "Emotionale Bereitschaft",
+      "category": null,
+      "question": "Sind Nahestehende (Ehefrau, Geschwister etc.) in Ihre Überlegungen / Pläne eingeweiht?",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "niemand"
+        },
+        {
+          "score": -1,
+          "label": "angedeutet, nur einseitig"
+        },
+        {
+          "score": 0,
+          "label": "mind. jemand ist involviert"
+        },
+        {
+          "score": 1,
+          "label": "mehrere Gespräche geführt"
+        },
+        {
+          "score": 2,
+          "label": "offene und tranparente Diskussion"
+        }
+      ],
+      "weight": 0.2,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-005",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 14,
+      "section": "Emotionale Bereitschaft",
+      "category": null,
+      "question": "Wie stellt sich Ihr Partner/Ihre Partnerin zum Thema Ihrer Nachfolge?",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "lieber später als bald; hat Respekt, dass Lebensinhalt fehlt"
+        },
+        {
+          "score": -1,
+          "label": "kann sich noch nicht so recht vorstellen, wie das wird"
+        },
+        {
+          "score": 0,
+          "label": "keine spezielle Meinung"
+        },
+        {
+          "score": 1,
+          "label": "unterstützt, sieht Veränd. zuversichtlich entgegen"
+        },
+        {
+          "score": 2,
+          "label": "motiviert, vorwärts zu machen; lieber früher als später"
+        }
+      ],
+      "weight": 0.15,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-006",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 15,
+      "section": "Emotionale Bereitschaft",
+      "category": null,
+      "question": "Haben Sie bereits Berater zu spezifischen Fragestellungen zum Thema Nachfolge involviert?",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "sieht keinen Nutzen; erst, wenn es soweit ist"
+        },
+        {
+          "score": -1,
+          "label": "hat mal ein, zwei Fragen aufgeworfen"
+        },
+        {
+          "score": 0,
+          "label": "erste Gespräche geführt"
+        },
+        {
+          "score": 1,
+          "label": "Einzelne Aspekte werden konkret angegangen"
+        },
+        {
+          "score": 2,
+          "label": "Eigentlich ist fast alles geklärt und geregelt"
+        }
+      ],
+      "weight": 0.1,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-007",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 16,
+      "section": "Emotionale Bereitschaft",
+      "category": null,
+      "question": "Transaktionsmodell",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "Unternehmen gegen Cash"
+        },
+        {
+          "score": -1,
+          "label": "Schrittweise Übernahme denkbar"
+        },
+        {
+          "score": 0,
+          "label": "Verkäuferdarlehen denkbar"
+        },
+        {
+          "score": 1,
+          "label": "Vorauszahlung mit Earn out Klausel denkbar"
+        },
+        {
+          "score": 2,
+          "label": "Alle Kombinanationen denkbar"
+        }
+      ],
+      "weight": 0.05,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-008",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 17,
+      "section": "Emotionale Bereitschaft",
+      "category": null,
+      "question": "Wer ist informiert, dass eine Nachfolge ansteht?",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "Niemand, dies bleibt vorerst auch so"
+        },
+        {
+          "score": -1,
+          "label": "Bisher niemand"
+        },
+        {
+          "score": 0,
+          "label": "Teilweise Kunden, Mitarbeiter, Lieferanten"
+        },
+        {
+          "score": 1,
+          "label": "Wichtigste Kunden und Mitarbeiter"
+        },
+        {
+          "score": 2,
+          "label": "0ffen gegen Innen und Aussen kommuniziert"
+        }
+      ],
+      "weight": 0.05,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-009",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 21,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Vision & Strategie",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "keine Strategie erkennbar"
+        },
+        {
+          "score": -1,
+          "label": "Strategie kann nur teilwese erklärt werden"
+        },
+        {
+          "score": 0,
+          "label": "Strateige kann erklärt werden"
+        },
+        {
+          "score": 1,
+          "label": "Strategie steht, teileise gelebt"
+        },
+        {
+          "score": 2,
+          "label": "gelebte Vision & Strategie"
+        }
+      ],
+      "weight": 0.15,
+      "benchmark_score": 1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-010",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 22,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Abhängigkeit - Kunden und Verkauf",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "ausgeprägt persönliche Kundenbindung zum Inhaber; Erfolg fast ausschliesslich vom Inhaber abhängig"
+        },
+        {
+          "score": -1,
+          "label": "hohe persönliche Kundenbindung zum Inhaber; Erfolg weitgehend vom Inhaber abhängig"
+        },
+        {
+          "score": 0,
+          "label": "normale Kundenbindung zum Inhaber und weiteren MA; Erfolg ist nicht ausschliesslich vom Inhaber abhängig"
+        },
+        {
+          "score": 1,
+          "label": "Kundenbindung zum Inhaber, wie dem Unternehmen und verschiedenen MA; breit abgestützter Erfolg"
+        },
+        {
+          "score": 2,
+          "label": "Betrieb funktioniert auch ohne Inhaber einwandfrei"
+        }
+      ],
+      "weight": 0.2,
+      "benchmark_score": 1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-011",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 23,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Prozesse und Organisation",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "Prozesse & Abläufe sind nicht dokumentiert; Aufgaben nicht klar zugeordnet; keine StV-Regelungen; komplette Konzentration beim Inhaber"
+        },
+        {
+          "score": -1,
+          "label": "Prozesse & Abläufe sind ungenügend dokumentiert; Aufgaben ungenügend zugeordnet; keine StV-Regelungen; starke Konzentration beim Inhaber"
+        },
+        {
+          "score": 0,
+          "label": "Prozesse & Abläufe sind angemessen dokumentiert oder bekannt; Aufgaben sind zugeordnet; StV ist geregelt; normale Konzentration beim Inhaber"
+        },
+        {
+          "score": 1,
+          "label": "Prozesse & Abläufe sind schriftlich dokumentiert; Aufgaben sind zugeordnet; StV ist geregelt; normale Konzentration beim Inhaber"
+        },
+        {
+          "score": 2,
+          "label": "Alles ist vorbildlich dokumentiert und geregelt; Betrieb funktioniert ohne Inhaber einwandfrei"
+        }
+      ],
+      "weight": 0.2,
+      "benchmark_score": 1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-012",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 24,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Kundenorientierung",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "gering"
+        },
+        {
+          "score": -1,
+          "label": "mittel"
+        },
+        {
+          "score": 0,
+          "label": "gut"
+        },
+        {
+          "score": 1,
+          "label": "hoch"
+        },
+        {
+          "score": 2,
+          "label": "ausgeprägt hoch"
+        }
+      ],
+      "weight": 0.15,
+      "benchmark_score": 1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-013",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 25,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Innovation",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "wenig spürbar"
+        },
+        {
+          "score": -1,
+          "label": "spürbar"
+        },
+        {
+          "score": 0,
+          "label": "kontinuierlich"
+        },
+        {
+          "score": 1,
+          "label": "hohe Innovationskraft"
+        },
+        {
+          "score": 2,
+          "label": "ausgeprägt hohe Innovationskraft"
+        }
+      ],
+      "weight": 0.15,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-014",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 26,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Finanzielle Führung",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "Keine Instrumente vorhanden; Ergebnisprüfung lediglich anhand des Jahresabschlusses"
+        },
+        {
+          "score": -1,
+          "label": "Lediglich wenige Kennzahlen (Umsatz, Auftragsbestand) monatlich"
+        },
+        {
+          "score": 0,
+          "label": "Umsatz und Aufwand ohne Abgrenzungen werden monatlich ermittelt"
+        },
+        {
+          "score": 1,
+          "label": "Verschiedene Kennzahlen und statische Liquidität sind laufend verfügbar"
+        },
+        {
+          "score": 2,
+          "label": "Ausgereifte Instrumente mit wichtigsten Kennzahlen laufend verfügbar; rollende Liquiditätsplanung"
+        }
+      ],
+      "weight": 0.15,
+      "benchmark_score": -1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-015",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 29,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Lebenszyklus",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "Produkte/DL/Technologie haben Lebenszyklus überschritten"
+        },
+        {
+          "score": -1,
+          "label": "Produkte/DL/Technologie Nahe am Ende des Lebenszyklus"
+        },
+        {
+          "score": 0,
+          "label": "Produkte/DL/Technologie sind in Ordnung"
+        },
+        {
+          "score": 1,
+          "label": "Innovative Produkte/DL/Technologie; Differenzierung gegeben"
+        },
+        {
+          "score": 2,
+          "label": "Top Produkte/DL/Technologie ausgeprägte Differenzierung"
+        }
+      ],
+      "weight": 0.25,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-016",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 30,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Einzigartigkeit",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "kein USP; viele gleiche oder ähnliche Produkte auf dem Markt vorhanden"
+        },
+        {
+          "score": -1,
+          "label": "geringfügiger USP vorhanden; einige gleiche oder ähnliche Produkte auf dem Markt vorhanden"
+        },
+        {
+          "score": 0,
+          "label": "erkennbarer USP; gleiche oder ähnliche Produkte auf dem Markt vorhanden"
+        },
+        {
+          "score": 1,
+          "label": "klar erkennbarer USP; wenig ähnliche Produkte auf dem Markt vorhanden"
+        },
+        {
+          "score": 2,
+          "label": "ausgeprägter USP; sehr viele Alleinstellungsmerkmale"
+        }
+      ],
+      "weight": 0.25,
+      "benchmark_score": -2,
+      "notes": null
+    },
+    {
+      "id": "FSQC-017",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 31,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Kopierbarkeit der Produkte & DL",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "einfach kopierbar; kein spezielles Know How erforderlich"
+        },
+        {
+          "score": -1,
+          "label": "kein spezielles Know - How notwendig relativ grosser Aufwand"
+        },
+        {
+          "score": 0,
+          "label": null
+        },
+        {
+          "score": 1,
+          "label": null
+        },
+        {
+          "score": 2,
+          "label": "Patentgeschützt oder grosser Entwicklungsaufwand bzw. grosses Know how notwendig"
+        }
+      ],
+      "weight": 0.25,
+      "benchmark_score": -2,
+      "notes": "One or more answer labels are blank in the source workbook; confirm these before publishing."
+    },
+    {
+      "id": "FSQC-018",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 32,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Value Proposition",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "Produkte/DL bieten geringen Kundennutzen"
+        },
+        {
+          "score": -1,
+          "label": "Produkte/DL mit mittlerem Kundennutzen"
+        },
+        {
+          "score": 0,
+          "label": "Kundennutzen gegeben"
+        },
+        {
+          "score": 1,
+          "label": "Hoher Kundennutzen"
+        },
+        {
+          "score": 2,
+          "label": "Ausgeprägter Kundennutzen"
+        }
+      ],
+      "weight": 0.25,
+      "benchmark_score": 2,
+      "notes": null
+    },
+    {
+      "id": "FSQC-019",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 35,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Branche/Kundensegment",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "in einer (sehr schwierigen Branche) / mit einem Kundensegment vertreten"
+        },
+        {
+          "score": -1,
+          "label": "in ein oder zwei Branchen / mit mind. zwei Kundensegmenten vertreten"
+        },
+        {
+          "score": 0,
+          "label": "in ein oder zwei (gut laufenden) Branchen / mit mehreren Kundensegmenten vertreten"
+        },
+        {
+          "score": 1,
+          "label": "in mehreren Branchen / mit mehreren Kundensegmenten vertreten"
+        },
+        {
+          "score": 2,
+          "label": "in vielen Branchen / mit vielen Kundensegmenten vertreten"
+        }
+      ],
+      "weight": 0.125,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-020",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 36,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Marktausrichtung",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "in einem sehr kleinen regionalen Radius aktiv"
+        },
+        {
+          "score": -1,
+          "label": "regional aktiv"
+        },
+        {
+          "score": 0,
+          "label": "überregional tätig"
+        },
+        {
+          "score": 1,
+          "label": "ganze CH, ev. punktell ausländische Märkte"
+        },
+        {
+          "score": 2,
+          "label": "ganze CH und ausländische Märkte"
+        }
+      ],
+      "weight": 0.125,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-021",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 37,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Kundenstruktur",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "hohe Abhängigkeit von wenigen Kunden (>80% mit drei Kunden; > 50% mit 1-2 Kunden)"
+        },
+        {
+          "score": -1,
+          "label": "Abhängigkeiten von wenigen Kunden (< 50% mit 3-4 Kunden)"
+        },
+        {
+          "score": 0,
+          "label": "80-20 Regel (20% der Kunden = 80% Umsatz)"
+        },
+        {
+          "score": 1,
+          "label": "Breit diversifizierte Kundenbasis - mehrheitlich regional"
+        },
+        {
+          "score": 2,
+          "label": "Breit diversifizierte Kundenbasis in ganzer CH oder Ausland"
+        }
+      ],
+      "weight": 0.125,
+      "benchmark_score": 1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-022",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 38,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Kundenbindung",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "Keine Kundentreue"
+        },
+        {
+          "score": -1,
+          "label": "Geringe Kundenbindung über Produkte/DL"
+        },
+        {
+          "score": 0,
+          "label": "Normale Kundenbindung über Produkte/DL"
+        },
+        {
+          "score": 1,
+          "label": "Kunde ist über Produkte/DL mittelfristig gebunden"
+        },
+        {
+          "score": 2,
+          "label": "Kunde ist über Produkte/DL langfristig gebunden"
+        }
+      ],
+      "weight": 0.125,
+      "benchmark_score": -1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-023",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 39,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Ertragsmodell",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "Nur Einmalaufträge, transaktions-basiert / Projekte; keine wiederkehrenden Erträge"
+        },
+        {
+          "score": -1,
+          "label": "Viele Einmalaufträge, häufig transaktions-basiert / Projekte; nur geringe wiederkehrenden Erträge"
+        },
+        {
+          "score": 0,
+          "label": "normales Verhältnis zwischen Einmal- und wiederkehrenden Erträgen"
+        },
+        {
+          "score": 1,
+          "label": "entwickelte wiederkehrende Erträge; Service-DL / After Sale"
+        },
+        {
+          "score": 2,
+          "label": "Betreibermodell mit fast ausschliesslich wiederkehrenden Erträgen"
+        }
+      ],
+      "weight": 0.125,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-024",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 40,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Lieferantenstruktur",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "hohe Abhängigkeit von wenigen Lieferanten; kein Back-up"
+        },
+        {
+          "score": -1,
+          "label": "mittlere Abhängigkeit von wenigen Lieferanten; teilweise Back-up"
+        },
+        {
+          "score": 0,
+          "label": "keine speziellen Abhängigkeiten oder Back-up"
+        },
+        {
+          "score": 1,
+          "label": "Breite Lieferantenbasis; substituierbar"
+        },
+        {
+          "score": 2,
+          "label": "Breite Lieferantenbasis; starke Verhandlungsposition ggü allen Lieferanten"
+        }
+      ],
+      "weight": 0.125,
+      "benchmark_score": 2,
+      "notes": null
+    },
+    {
+      "id": "FSQC-025",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 41,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Skalierbarkeit",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "sehr hohe Fixkosten (gegeben oder gewollt) und ev. Sprungfixkosten"
+        },
+        {
+          "score": -1,
+          "label": "hohe Fixkosten (gegeben oder gewollt)"
+        },
+        {
+          "score": 0,
+          "label": "normale Fixkosten"
+        },
+        {
+          "score": 1,
+          "label": "Kosten können Umsatzschwankungen grösstenteils angepasst werden"
+        },
+        {
+          "score": 2,
+          "label": "sehr flexible Kostenstruktur, die Umsatzschwankungen gut angepasst werden kann"
+        }
+      ],
+      "weight": 0.125,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-026",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 42,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Herstellung und Produktion",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "ineffziente, nicht mehr zeitgemässe Produktion"
+        },
+        {
+          "score": -1,
+          "label": "geringe Effizienz in Produktion"
+        },
+        {
+          "score": 0,
+          "label": "gute Effizienz in Produktion"
+        },
+        {
+          "score": 1,
+          "label": "sehr effiziente Produktion"
+        },
+        {
+          "score": 2,
+          "label": "ausgeprägt effiziente Produktion"
+        }
+      ],
+      "weight": 0.125,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-027",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 45,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Personal",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "sehr grosse Abhängigkeit von einzelnen Knowhow-Trägern"
+        },
+        {
+          "score": -1,
+          "label": "hohe Abhängigkeit von einzelnen Knowhow-Trägern"
+        },
+        {
+          "score": 0,
+          "label": "geringe Abhängigkeit von einzelnen Knowhow-Trägern"
+        },
+        {
+          "score": 1,
+          "label": "gut abgestützes Knowhow über mehrere Personen (Back-up vorhanden)"
+        },
+        {
+          "score": 2,
+          "label": "breit abgestütztes Knowhow über das ganze Personal"
+        }
+      ],
+      "weight": 0.25,
+      "benchmark_score": 1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-028",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 46,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Personalmarkt",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "kaum verfügbares Personal in der Region; Markt ausgetrocknet"
+        },
+        {
+          "score": -1,
+          "label": "wenig verfügbares Personal in der Region; umkämpfter Markt nach Fachkräften"
+        },
+        {
+          "score": 0,
+          "label": "Personal verfügbar"
+        },
+        {
+          "score": 1,
+          "label": "Gute Verfügbarkeit von Fachkräften"
+        },
+        {
+          "score": 2,
+          "label": "problemlose Verfügbarkeit von Fachkräften"
+        }
+      ],
+      "weight": 0.25,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-029",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 47,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Anlagen/Maschinen/Fahrzeuge",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "komplett veraltet"
+        },
+        {
+          "score": -1,
+          "label": "bald nicht mehr up to date"
+        },
+        {
+          "score": 0,
+          "label": "up to date"
+        },
+        {
+          "score": 1,
+          "label": "moderner Stand"
+        },
+        {
+          "score": 2,
+          "label": "State of the art"
+        }
+      ],
+      "weight": 0.25,
+      "benchmark_score": 1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-030",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 48,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Immobilie",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "entspricht nicht mehr den Gegebenheiten; Kapazitäten durch Betrieb nicht mehr voll genutzt; Drittnutzung kaum möglich"
+        },
+        {
+          "score": -1,
+          "label": "bald nicht mehr Zeitgemäss; schwierig in Bezug auf Drittnutzung"
+        },
+        {
+          "score": 0,
+          "label": "ordentliche Situation; Verkäuflichkeit/ Drittnutzung gegeben"
+        },
+        {
+          "score": 1,
+          "label": "Gutes, intakte Immobilie; Verkäuflichkeit und Drittvermietung realistisch"
+        },
+        {
+          "score": 2,
+          "label": "Optimale, moderne Immobilie"
+        }
+      ],
+      "weight": 0.25,
+      "benchmark_score": 1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-031",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 51,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Marktattraktivität",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "kleiner und schrumpfender Markt; tiefe Eintrittsbarrieren; hoher Preis- und Margendruck"
+        },
+        {
+          "score": -1,
+          "label": "mittlerer, stabiler Markt; tiefe Eintrittsbarrieren; leichter Preis- und Margendruck"
+        },
+        {
+          "score": 0,
+          "label": "grosser, leicht wachsender Markt; mittlere Einttritsbarrieren; normaler Preis- und Margendruck"
+        },
+        {
+          "score": 1,
+          "label": "grosser und wachsender Markt; erhöhte Eintrittsbarrieren; attraktive Preis- und Margensituation; Nischenposition"
+        },
+        {
+          "score": 2,
+          "label": "grosser, stark wachsender Markt; hohe Eintrittsbarrieren; überdurchschnittliche Preis- und Margensituation; starke Nischenposition"
+        }
+      ],
+      "weight": 0.5,
+      "benchmark_score": 1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-032",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 52,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Marktposition",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "unbedeutende Marktpostion, auch regional"
+        },
+        {
+          "score": -1,
+          "label": "geringe Marktposition"
+        },
+        {
+          "score": 0,
+          "label": "normale Marktposition"
+        },
+        {
+          "score": 1,
+          "label": "attraktive Marktposition"
+        },
+        {
+          "score": 2,
+          "label": "Marktführer"
+        }
+      ],
+      "weight": 0.1,
+      "benchmark_score": 1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-033",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 53,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Wettbewerbssituation",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "sehr viele Mitbewerber; harter Preiskampf"
+        },
+        {
+          "score": -1,
+          "label": "viele Mitbewerber; leichter Preisdruck"
+        },
+        {
+          "score": 0,
+          "label": "normale Wettbewerbssituation; kaum Preisdruck"
+        },
+        {
+          "score": 1,
+          "label": "wenig Mitbewerber; kein Preisdruck"
+        },
+        {
+          "score": 2,
+          "label": "kaum Mitbewerber; Preis kann grösstenteils bestimmt werden"
+        }
+      ],
+      "weight": 0.1,
+      "benchmark_score": 0,
+      "notes": null
+    },
+    {
+      "id": "FSQC-034",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 54,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Wachstumspotential Branchen",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "kein Wachstumspotential für Produkte/DL in anderen Branchen"
+        },
+        {
+          "score": -1,
+          "label": "Geringes Wachstumspotential mit grossem Aufwand in anderen Branchen"
+        },
+        {
+          "score": 0,
+          "label": "Mittleres Wachstumspotential mit grossem Aufwand in anderen Branchen"
+        },
+        {
+          "score": 1,
+          "label": "Mittleres Wachstumspotential mit wenig Aufwand in anderen Branchen"
+        },
+        {
+          "score": 2,
+          "label": "Grosses Wachstumspotential für Produkte/DL mit wenig Aufwand in anderen Branchen"
+        }
+      ],
+      "weight": 0.1,
+      "benchmark_score": 1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-035",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 55,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Wachstumspotential Regionen",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "kein Wachstumspotential für Produkte/DL in anderen Regionen"
+        },
+        {
+          "score": -1,
+          "label": "Geringes Wachstumspotential mit grossem Aufwand in anderen Regionen"
+        },
+        {
+          "score": 0,
+          "label": "Mittleres Wachstumspotential mit grossem Aufwand in anderen Regionen"
+        },
+        {
+          "score": 1,
+          "label": "Mittleres Wachstumspotential mit wenig Aufwand in anderen Regionen"
+        },
+        {
+          "score": 2,
+          "label": "Grosses Wachstumspotential für Produkte/DL mit wenig Aufwand in anderen Regionen"
+        }
+      ],
+      "weight": 0.1,
+      "benchmark_score": 2,
+      "notes": null
+    },
+    {
+      "id": "FSQC-036",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 56,
+      "section": "Fitness des Unternehmens",
+      "category": null,
+      "question": "Umwelt",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "grosse und einschneidende Veränderungen zu erwarten"
+        },
+        {
+          "score": -1,
+          "label": "Veränderungen zu erwarten"
+        },
+        {
+          "score": 0,
+          "label": "Status Quo"
+        },
+        {
+          "score": 1,
+          "label": "positive Veränderungen zu erwarten"
+        },
+        {
+          "score": 2,
+          "label": "sehr positive Veränderungen zu erwarten"
+        }
+      ],
+      "weight": 0.1,
+      "benchmark_score": 3,
+      "notes": null
+    },
+    {
+      "id": "FSQC-037",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 60,
+      "section": "Finanzen",
+      "category": null,
+      "question": "Umsatzentwicklung",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": "in den letzten Jahren stark rückgängiges Wachstum (>10%)"
+        },
+        {
+          "score": -1,
+          "label": "Umsatzrückgang 0-10%"
+        },
+        {
+          "score": 0,
+          "label": "Stagnierender Umsatz"
+        },
+        {
+          "score": 1,
+          "label": "Umsatzsteigerung  0-10%"
+        },
+        {
+          "score": 2,
+          "label": "in den letzten Jahren stetiges Wachstum (>10%)"
+        }
+      ],
+      "weight": 0.2,
+      "benchmark_score": 1,
+      "notes": null
+    },
+    {
+      "id": "FSQC-038",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 61,
+      "section": "Finanzen",
+      "category": null,
+      "question": "Bruttogewinn-Marge",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": null
+        },
+        {
+          "score": -1,
+          "label": null
+        },
+        {
+          "score": 0,
+          "label": null
+        },
+        {
+          "score": 1,
+          "label": null
+        },
+        {
+          "score": 2,
+          "label": null
+        }
+      ],
+      "weight": 0.2,
+      "benchmark_score": 1,
+      "notes": "One or more answer labels are blank in the source workbook; confirm these before publishing."
+    },
+    {
+      "id": "FSQC-039",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 62,
+      "section": "Finanzen",
+      "category": null,
+      "question": "EBITDA-Marge",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": null
+        },
+        {
+          "score": -1,
+          "label": null
+        },
+        {
+          "score": 0,
+          "label": null
+        },
+        {
+          "score": 1,
+          "label": null
+        },
+        {
+          "score": 2,
+          "label": null
+        }
+      ],
+      "weight": 0.2,
+      "benchmark_score": 2,
+      "notes": "One or more answer labels are blank in the source workbook; confirm these before publishing."
+    },
+    {
+      "id": "FSQC-040",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 63,
+      "section": "Finanzen",
+      "category": null,
+      "question": "Reingewinnentwicklung",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": null
+        },
+        {
+          "score": -1,
+          "label": null
+        },
+        {
+          "score": 0,
+          "label": null
+        },
+        {
+          "score": 1,
+          "label": null
+        },
+        {
+          "score": 2,
+          "label": null
+        }
+      ],
+      "weight": 0.2,
+      "benchmark_score": 1,
+      "notes": "One or more answer labels are blank in the source workbook; confirm these before publishing."
+    },
+    {
+      "id": "FSQC-041",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 64,
+      "section": "Finanzen",
+      "category": null,
+      "question": "Liquidität",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": null
+        },
+        {
+          "score": -1,
+          "label": null
+        },
+        {
+          "score": 0,
+          "label": null
+        },
+        {
+          "score": 1,
+          "label": null
+        },
+        {
+          "score": 2,
+          "label": null
+        }
+      ],
+      "weight": 0.2,
+      "benchmark_score": 1,
+      "notes": "One or more answer labels are blank in the source workbook; confirm these before publishing."
+    },
+    {
+      "id": "FSQC-042",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 65,
+      "section": "Finanzen",
+      "category": null,
+      "question": "Personalkosten (absolut / relativ zum Umsatz)",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": null
+        },
+        {
+          "score": -1,
+          "label": null
+        },
+        {
+          "score": 0,
+          "label": null
+        },
+        {
+          "score": 1,
+          "label": null
+        },
+        {
+          "score": 2,
+          "label": null
+        }
+      ],
+      "weight": 0,
+      "benchmark_score": null,
+      "notes": "One or more answer labels are blank in the source workbook; confirm these before publishing."
+    },
+    {
+      "id": "FSQC-043",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 66,
+      "section": "Finanzen",
+      "category": null,
+      "question": "Free CF",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": null
+        },
+        {
+          "score": -1,
+          "label": null
+        },
+        {
+          "score": 0,
+          "label": null
+        },
+        {
+          "score": 1,
+          "label": null
+        },
+        {
+          "score": 2,
+          "label": null
+        }
+      ],
+      "weight": 0,
+      "benchmark_score": null,
+      "notes": "One or more answer labels are blank in the source workbook; confirm these before publishing."
+    },
+    {
+      "id": "FSQC-044",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 67,
+      "section": "Finanzen",
+      "category": null,
+      "question": "Anlageintensität",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": null
+        },
+        {
+          "score": -1,
+          "label": null
+        },
+        {
+          "score": 0,
+          "label": null
+        },
+        {
+          "score": 1,
+          "label": null
+        },
+        {
+          "score": 2,
+          "label": null
+        }
+      ],
+      "weight": 0,
+      "benchmark_score": null,
+      "notes": "One or more answer labels are blank in the source workbook; confirm these before publishing."
+    },
+    {
+      "id": "FSQC-045",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 68,
+      "section": "Finanzen",
+      "category": null,
+      "question": "Eigenfinanzierungsgrad",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": null
+        },
+        {
+          "score": -1,
+          "label": null
+        },
+        {
+          "score": 0,
+          "label": null
+        },
+        {
+          "score": 1,
+          "label": null
+        },
+        {
+          "score": 2,
+          "label": null
+        }
+      ],
+      "weight": 0,
+      "benchmark_score": null,
+      "notes": "One or more answer labels are blank in the source workbook; confirm these before publishing."
+    },
+    {
+      "id": "FSQC-046",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 69,
+      "section": "Finanzen",
+      "category": null,
+      "question": "nicht betriebsnotwendige Substanz",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": null
+        },
+        {
+          "score": -1,
+          "label": null
+        },
+        {
+          "score": 0,
+          "label": null
+        },
+        {
+          "score": 1,
+          "label": null
+        },
+        {
+          "score": 2,
+          "label": null
+        }
+      ],
+      "weight": 0,
+      "benchmark_score": null,
+      "notes": "One or more answer labels are blank in the source workbook; confirm these before publishing."
+    },
+    {
+      "id": "FSQC-047",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 70,
+      "section": "Finanzen",
+      "category": null,
+      "question": "Fremdverschuldung",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": null
+        },
+        {
+          "score": -1,
+          "label": null
+        },
+        {
+          "score": 0,
+          "label": null
+        },
+        {
+          "score": 1,
+          "label": null
+        },
+        {
+          "score": 2,
+          "label": null
+        }
+      ],
+      "weight": 0,
+      "benchmark_score": null,
+      "notes": "One or more answer labels are blank in the source workbook; confirm these before publishing."
+    },
+    {
+      "id": "FSQC-048",
+      "source_sheet": "FSQC-Fragebogen",
+      "source_row": 71,
+      "section": "Finanzen",
+      "category": null,
+      "question": "Abschreibungen im Rahmen Ersatzinv.",
+      "options": [
+        {
+          "score": -3,
+          "label": "keine Angabe"
+        },
+        {
+          "score": -2,
+          "label": null
+        },
+        {
+          "score": -1,
+          "label": null
+        },
+        {
+          "score": 0,
+          "label": null
+        },
+        {
+          "score": 1,
+          "label": null
+        },
+        {
+          "score": 2,
+          "label": null
+        }
+      ],
+      "weight": 0,
+      "benchmark_score": null,
+      "notes": "One or more answer labels are blank in the source workbook; confirm these before publishing."
+    }
+  ],
+  "source_data_warnings": [
+    "Rows 61–71 in the main sheet contain financial criteria but mostly have no answer labels beyond “keine Angabe”; these are retained as incomplete rather than invented.",
+    "The workbook also contains a backup checklist with additional free-form sale-planning prompts. These are included separately under backup_checklist_items and are not treated as scored quiz questions.",
+    "The original workbook has formulas, charts, example scores and target values. Example/current scores are not imported as respondent answers."
+  ],
+  "backup_checklist_items": [
+    {
+      "source_row": 83,
+      "item": "Teil II: Käufergruppe"
+    },
+    {
+      "source_row": 84,
+      "item": "Familie"
+    },
+    {
+      "source_row": 85,
+      "item": "Eigene MA"
+    },
+    {
+      "source_row": 86,
+      "item": "Externer MA"
+    },
+    {
+      "source_row": 87,
+      "item": "Finanzinvestor"
+    },
+    {
+      "source_row": 88,
+      "item": "Strategischer Investor"
+    },
+    {
+      "source_row": 89,
+      "item": "Rahmenbedingungen — Was ist wichtig? Standort, Name, MA etc."
+    },
+    {
+      "source_row": 90,
+      "item": "Wie lange und welche Rolle in Zukunft?"
+    },
+    {
+      "source_row": 91,
+      "item": "Potenzielle Käufer — Sicht Unternehmer:"
+    },
+    {
+      "source_row": 92,
+      "item": "MA X, aber nicht alleine"
+    },
+    {
+      "source_row": 93,
+      "item": "grosser Kunde / Lieferant"
+    },
+    {
+      "source_row": 94,
+      "item": "Wettbewerber"
+    },
+    {
+      "source_row": 97,
+      "item": "Preisvorstellung — Herleitung beschreiben"
+    },
+    {
+      "source_row": 98,
+      "item": "Ergründen, ob Verkaufserlös abhängig von persönlicher Vorsorgesituation"
+    },
+    {
+      "source_row": 99,
+      "item": "Falls von viel Potenzial und Up-side gesprochen wird: warum nicht selber erschliessen?"
+    },
+    {
+      "source_row": 100,
+      "item": "Indikat. Einschätzung — Faktor auf bereinigtem RG oder EBITDA"
+    },
+    {
+      "source_row": 101,
+      "item": "separate Betrachtung Immobilie und andere Substanz"
+    },
+    {
+      "source_row": 102,
+      "item": "Begründung und Vorbehalt"
+    },
+    {
+      "source_row": 103,
+      "item": "Hinweis auf Massnahmen, um in gewünschte Dimension zu kommen oder auch als unrealistisch oder Glücksfall bezeichnen"
+    },
+    {
+      "source_row": 106,
+      "item": "Vorbereitende Massn."
+    },
+    {
+      "source_row": 107,
+      "item": "Verkaufsstrategie"
+    },
+    {
+      "source_row": 108,
+      "item": "Persönlicher Rat"
+    }
+  ]
+}
