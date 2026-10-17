@@ -93,7 +93,7 @@ function EditQuestionContent({ id }: { id: string }) {
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8 pb-12">
+    <div className="mx-auto max-w-5xl space-y-8 pb-12">
       
       {/* Header / Navigation */}
       <div className="flex flex-col gap-4">
@@ -188,19 +188,7 @@ function LoadingState() {
     )
 }
 
-export default function EditQuestionPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  return (
-    <Suspense fallback={<LoadingState />}>
-      <EditQuestionPageContent params={params} />
-    </Suspense>
-  );
-}
-
-async function EditQuestionPageContent({
+export default async function EditQuestionPage({
   params,
 }: {
   params: Promise<{ id: string }>;

@@ -42,7 +42,7 @@ export default function CreateQuestionPage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8 pb-12">
+    <div className="mx-auto max-w-5xl space-y-8 pb-12">
       
       {/* Header / Navigation */}
       <div className="flex flex-col gap-4">

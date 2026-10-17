@@ -109,7 +109,7 @@ export default function QuizAdminPage() {
   };
 
   return (
-    <div className="space-y-8 max-w-5xl mx-auto pb-12">
+    <div className="mx-auto max-w-5xl space-y-10 pb-12">
       
       {/* Header Section */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">

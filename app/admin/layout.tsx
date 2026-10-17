@@ -334,7 +334,7 @@ export default function AdminLayout({
 
         {/* Page Content */}
         {/* Removed padding on the page wrapper itself to allow full-bleed designs (like the email editor) to work better */}
-        <div className="mx-auto flex w-full max-w-[1440px] flex-1 animate-in fade-in slide-in-from-bottom-2 duration-500 px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-1 animate-in fade-in slide-in-from-bottom-2 duration-500 px-4 py-6 sm:px-8 lg:px-12">
           <div className="w-full min-w-0 rounded-2xl border border-slate-200/80 bg-white/75 p-4 shadow-sm backdrop-blur-sm sm:p-6 lg:p-8">
             {children}
           </div>
