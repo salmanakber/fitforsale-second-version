@@ -44,8 +44,12 @@ function EditQuestionContent({ id }: { id: string }) {
 
   const handleSubmit = async (data: {
     question_text: string;
-    question_type: 'radio' | 'checkbox';
+    question_type: 'radio' | 'checkbox' | 'textarea';
     options: any[];
+    group_code?: string;
+    group_name?: string;
+    subgroup_code?: string;
+    subgroup_name?: string;
   }) => {
     setIsSaving(true);
     try {

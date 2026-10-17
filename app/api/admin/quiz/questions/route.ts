@@ -51,7 +51,7 @@ export async function GET() {
         ) AS quiz_answer_options
       FROM quiz_questions q
       LEFT JOIN quiz_answer_options o ON o.question_id = q.id
-      GROUP BY q.id, q.question_text, q.question_type, q.order_index, q.created_at
+      GROUP BY q.id, q.question_text, q.question_type, q.order_index, q.created_at, q.group_code, q.group_name, q.subgroup_code, q.subgroup_name
       ORDER BY q.order_index ASC
     `)
 
@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
       }
     );
 
-    const { question_text, question_type, options } = await request.json();
+    const { question_text, question_type, options, group_code, group_name, subgroup_code, subgroup_name } = await request.json();
 
     // Get max order_index
     const { data: maxOrder } = await supabase
@@ -111,6 +111,10 @@ export async function POST(request: NextRequest) {
       .insert({
         question_text,
         question_type,
+        group_code: group_code || null,
+        group_name: group_name || null,
+        subgroup_code: subgroup_code || null,
+        subgroup_name: subgroup_name || null,
         order_index: nextOrder,
       })
       .select()

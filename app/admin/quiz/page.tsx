@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils';
 interface Question {
   id: string;
   question_text: string;
-  question_type: 'radio' | 'checkbox';
+  question_type: 'radio' | 'checkbox' | 'textarea';
   order_index: number;
   group_code?: string | null;
   group_name?: string | null;

@@ -34,7 +34,7 @@ export async function GET(
     const supabase = await getSupabaseClient();
 
     const questionResult = await neonQuery(`
-      SELECT id, question_text, question_type, order_index, created_at
+      SELECT id, question_text, question_type, order_index, created_at, group_code, group_name, subgroup_code, subgroup_name
       FROM quiz_questions
       WHERE id = $1
       LIMIT 1
@@ -91,7 +91,7 @@ export async function PUT(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { question_text, question_type, options } = await request.json();
+    const { question_text, question_type, options, group_code, group_name, subgroup_code, subgroup_name } = await request.json();
 
     // Update question
     const { data: question, error: questionError } = await supabase
@@ -99,6 +99,10 @@ export async function PUT(
       .update({
         question_text,
         question_type,
+        group_code: group_code || null,
+        group_name: group_name || null,
+        subgroup_code: subgroup_code || null,
+        subgroup_name: subgroup_name || null,
         updated_at: new Date().toISOString(),
       })
       .eq('id', id)

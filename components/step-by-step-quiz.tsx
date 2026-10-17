@@ -396,12 +396,18 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
                 {/* Question Header */}
                 <div className="space-y-4">
                   {currentQuestion.group_name && (
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center rounded-full bg-blue-950 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-white">
-                        Gruppe {currentQuestion.group_code || ''}
-                      </span>
-                      <span className="text-sm font-semibold text-blue-800">{currentQuestion.group_name}</span>
-                      {currentQuestion.subgroup_name && <span className="text-sm text-slate-500">/ {currentQuestion.subgroup_name}</span>}
+                    <div className="relative overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 via-white to-indigo-50 p-4 shadow-sm">
+                      <div className="absolute inset-y-0 left-0 w-1.5 bg-blue-700" />
+                      <div className="flex items-center gap-3 pl-2">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-900 text-sm font-black text-white shadow-md shadow-blue-900/20">
+                          {currentQuestion.group_code || 'Q'}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-600">Fragegruppe</p>
+                          <p className="truncate text-base font-bold text-blue-950">{currentQuestion.group_name}</p>
+                          {currentQuestion.subgroup_name && <p className="truncate text-xs font-medium text-slate-500">{currentQuestion.subgroup_name}</p>}
+                        </div>
+                      </div>
                     </div>
                   )}
                   <span className="inline-block text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full uppercase tracking-wide border border-blue-100">

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -28,11 +28,19 @@ interface QuestionFormProps {
     question_text: string;
     question_type: 'radio' | 'checkbox' | 'textarea';
     quiz_answer_options: Option[];
+    group_code?: string | null;
+    group_name?: string | null;
+    subgroup_code?: string | null;
+    subgroup_name?: string | null;
   };
   onSubmit: (data: {
     question_text: string;
     question_type: 'radio' | 'checkbox' | 'textarea';
     options: Option[];
+    group_code?: string;
+    group_name?: string;
+    subgroup_code?: string;
+    subgroup_name?: string;
   }) => Promise<void>;
   isLoading?: boolean;
   submitButtonText?: string;
@@ -56,6 +64,29 @@ export function QuestionForm({
       { option_text: '', value: '' },
     ]
   );
+  const [groups, setGroups] = useState<Array<{ code: string; name: string; subgroup_code?: string | null; subgroup_name?: string | null }>>([]);
+  const [groupCode, setGroupCode] = useState(initialQuestion?.group_code || '');
+  const [groupName, setGroupName] = useState(initialQuestion?.group_name || '');
+  const [subgroupCode, setSubgroupCode] = useState(initialQuestion?.subgroup_code || '');
+  const [subgroupName, setSubgroupName] = useState(initialQuestion?.subgroup_name || '');
+
+  useEffect(() => {
+    fetch('/api/admin/quiz/questions')
+      .then((response) => response.ok ? response.json() : [])
+      .then((questions) => {
+        const unique = new Map<string, { code: string; name: string; subgroup_code?: string | null; subgroup_name?: string | null }>();
+        questions.forEach((question: any) => {
+          if (question.group_code) unique.set(`${question.group_code}:${question.subgroup_code || ''}`, {
+            code: question.group_code,
+            name: question.group_name || question.group_code,
+            subgroup_code: question.subgroup_code,
+            subgroup_name: question.subgroup_name,
+          });
+        });
+        setGroups(Array.from(unique.values()));
+      })
+      .catch(() => setGroups([]));
+  }, []);
 
   const handleOptionChange = (
     index: number,
@@ -95,6 +126,10 @@ export function QuestionForm({
       await onSubmit({
         question_text: questionText,
         question_type: questionType,
+        group_code: groupCode || undefined,
+        group_name: groupName || undefined,
+        subgroup_code: subgroupCode || undefined,
+        subgroup_name: subgroupName || undefined,
         options: options.map((opt, idx) => ({
           option_text: opt.option_text,
           value: opt.value || `option_${idx}`,
@@ -159,7 +194,33 @@ export function QuestionForm({
         </div>
       </div>
 
-      {/* SECTION 2: Question Type */}
+      {/* SECTION 2: Question Group */}
+      <div className="space-y-3 rounded-2xl border border-blue-100 bg-blue-50/40 p-5">
+        <div>
+          <Label className="text-sm font-bold uppercase tracking-wide text-blue-900">Fragegruppe</Label>
+          <p className="mt-1 text-sm text-slate-500">Ordnen Sie die Frage einer bestehenden Gruppe zu oder erstellen Sie eine neue.</p>
+        </div>
+        <select
+          value={groupCode ? `${groupCode}:${subgroupCode || ''}` : ''}
+          onChange={(event) => {
+            const selected = groups.find((group) => `${group.code}:${group.subgroup_code || ''}` === event.target.value);
+            if (!selected) { setGroupCode(''); setGroupName(''); setSubgroupCode(''); setSubgroupName(''); return; }
+            setGroupCode(selected.code); setGroupName(selected.name); setSubgroupCode(selected.subgroup_code || ''); setSubgroupName(selected.subgroup_name || '');
+          }}
+          className="h-11 w-full rounded-lg border border-blue-200 bg-white px-3 text-sm text-slate-700"
+        >
+          <option value="">Keine Gruppe / neue Gruppe unten</option>
+          {groups.map((group) => <option key={`${group.code}:${group.subgroup_code || ''}`} value={`${group.code}:${group.subgroup_code || ''}`}>{group.code} · {group.name}{group.subgroup_name ? ` · ${group.subgroup_name}` : ''}</option>)}
+        </select>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <Input value={groupCode} onChange={(event) => setGroupCode(event.target.value)} placeholder="Gruppencode, z. B. ABC" />
+          <Input value={groupName} onChange={(event) => setGroupName(event.target.value)} placeholder="Gruppenname" />
+          <Input value={subgroupCode} onChange={(event) => setSubgroupCode(event.target.value)} placeholder="Untergruppe (optional)" />
+          <Input value={subgroupName} onChange={(event) => setSubgroupName(event.target.value)} placeholder="Untergruppenname (optional)" />
+        </div>
+      </div>
+
+      {/* SECTION 3: Question Type */}
       <div className="space-y-3">
         <Label className="text-sm font-bold uppercase tracking-wide text-slate-500">
             Fragetyp
