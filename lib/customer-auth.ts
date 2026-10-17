@@ -94,3 +94,5 @@ export function buildCustomerDisplayName(customer: {
   if (parts.length) return parts.join(' ')
   return customer.email || 'Unbekannt'
 }
+  
+// add function to create a new customer session
