@@ -410,16 +410,21 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
                 {/* Question Header */}
                 <div className="space-y-4">
                   {currentQuestion.group_name && (
-                    <div className="relative overflow-hidden rounded-[22px] border border-[#193a91] bg-gradient-to-br from-[#1d3b91] via-[#203c94] to-[#05627e] p-5 shadow-[0_14px_28px_rgba(24,55,139,0.18)] ring-2 ring-yellow-400">
-                      <div className="absolute inset-y-0 left-0 w-1.5 bg-blue-700" />
-                      <div className="flex items-center gap-3 pl-2">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-900 text-sm font-black text-white shadow-md shadow-blue-900/20">
+                    <div className="relative overflow-hidden rounded-[28px] border border-[#18347f] bg-gradient-to-br from-[#1b347d] via-[#203f99] to-[#00627d] px-7 py-7 text-white shadow-[0_18px_34px_rgba(22,52,127,0.22)] sm:px-9 sm:py-8">
+                      <div className="absolute inset-x-0 bottom-0 h-2 bg-[#08718a]" />
+                      <div className="absolute bottom-0 left-0 h-2 bg-[#38d9f4] transition-all duration-500" style={{ width: `${(currentGroupQuestionIndex / (currentGroup?.questions.length || 1)) * 100}%` }} />
+                      <div className="relative flex items-center gap-5">
+                        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-2xl font-bold backdrop-blur-sm">
                           {currentQuestion.group_code || 'Q'}
                         </div>
-                        <div className="min-w-0">
-                          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-600">Fragegruppe</p>
-                          <p className="truncate text-base font-bold text-blue-950">{currentQuestion.group_name}</p>
-                          {currentQuestion.subgroup_name && <p className="truncate text-xs font-medium text-slate-500">{currentQuestion.subgroup_name}</p>}
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#8de9f5]">Ihr Themenbereich</p>
+                          <p className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{currentQuestion.subgroup_name || currentQuestion.group_name}</p>
+                          <p className="mt-2 text-sm text-blue-100 sm:text-base">Beantworten Sie die Fragen in diesem Bereich der Reihe nach.</p>
+                        </div>
+                        <div className="hidden shrink-0 rounded-2xl border border-white/10 bg-white/10 px-5 py-3 text-right sm:block">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-[#9deaf3]">Fortschritt</p>
+                          <p className="mt-1 text-xl font-bold">{currentGroupQuestionIndex} <span className="text-sm font-medium text-blue-100">/ {currentGroup?.questions.length || 1}</span></p>
                         </div>
                       </div>
                     </div>
