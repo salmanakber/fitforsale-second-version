@@ -13,6 +13,10 @@ export async function GET() {
         q.question_type,
         q.order_index,
         q.is_required,
+        q.group_code,
+        q.group_name,
+        q.subgroup_code,
+        q.subgroup_name,
         COALESCE(
           json_agg(
             json_build_object(
@@ -40,7 +44,7 @@ export async function GET() {
           created_at ASC NULLS LAST,
           id ASC
       ) o ON o.question_id = q.id
-      GROUP BY q.id, q.question_text, q.question_type, q.order_index, q.is_required
+      GROUP BY q.id, q.question_text, q.question_type, q.order_index, q.is_required, q.group_code, q.group_name, q.subgroup_code, q.subgroup_name
       ORDER BY q.order_index ASC
     `);
 

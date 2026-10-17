@@ -22,6 +22,9 @@ interface Question {
   question_text: string;
   question_type: 'radio' | 'checkbox';
   order_index: number;
+  group_code?: string | null;
+  group_name?: string | null;
+  subgroup_name?: string | null;
   quiz_answer_options: any[];
 }
 
@@ -198,6 +201,13 @@ export default function QuizAdminPage() {
                    </span>
                 </div>
                 
+                {(question.group_name || question.group_code) && (
+                  <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wide">
+                    <span className="rounded-full bg-blue-100 px-2 py-0.5 text-blue-800">Gruppe {question.group_code}</span>
+                    <span className="text-slate-600">{question.group_name}</span>
+                    {question.subgroup_name && <span className="text-slate-400">/ {question.subgroup_name}</span>}
+                  </div>
+                )}
                 <h3 className="text-base font-semibold text-slate-800 line-clamp-1">
                   {question.question_text}
                 </h3>

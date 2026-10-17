@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   ArrowRight,
   ArrowLeft,
@@ -30,6 +31,10 @@ interface Question {
   question_text: string;
   question_type: 'radio' | 'checkbox' | 'textarea';
   order_index: number;
+  group_code?: string | null;
+  group_name?: string | null;
+  subgroup_code?: string | null;
+  subgroup_name?: string | null;
   quiz_answer_options: QuizOption[];
 }
 
@@ -196,14 +201,14 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
 
       {/* Mobile Header Logo */}
       <div className="mb-8 w-full max-w-3xl flex justify-center md:justify-start">
-        <div className="relative h-12 w-32">
+        <Link href="https://kmu-beratungen.ch" target="_blank" rel="noreferrer" aria-label="KMU Beratungen öffnen" className="relative block h-12 w-32 rounded-lg transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
           <Image
             src="https://static.wixstatic.com/media/1e62fc_f1c82ba099ea4969ba74031c70a9628a~mv2.png"
             alt="Fit4Sale Logo"
             fill
             className="object-contain object-left"
           />
-        </div>
+        </Link>
       </div>
 
       <div className="w-full max-w-3xl relative">
@@ -390,6 +395,15 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
 
                 {/* Question Header */}
                 <div className="space-y-4">
+                  {currentQuestion.group_name && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center rounded-full bg-blue-950 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-white">
+                        Gruppe {currentQuestion.group_code || ''}
+                      </span>
+                      <span className="text-sm font-semibold text-blue-800">{currentQuestion.group_name}</span>
+                      {currentQuestion.subgroup_name && <span className="text-sm text-slate-500">/ {currentQuestion.subgroup_name}</span>}
+                    </div>
+                  )}
                   <span className="inline-block text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full uppercase tracking-wide border border-blue-100">
                     {currentQuestion.question_type === 'radio' ? 'Einzelauswahl' : (currentQuestion.question_type === 'textarea' ? 'Freitext' : 'Mehrfachauswahl')}
                   </span>

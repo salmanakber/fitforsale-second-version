@@ -34,6 +34,10 @@ export async function GET() {
         q.question_type,
         q.order_index,
         q.created_at,
+        q.group_code,
+        q.group_name,
+        q.subgroup_code,
+        q.subgroup_name,
         COALESCE(
           json_agg(
             json_build_object(
