@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import Image from 'next/image';
@@ -15,9 +16,20 @@ import {
   Loader2,
   Check,
   User,
-  ShieldCheck
+  ShieldCheck,
+  LogOut,
+  LogIn
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+
+interface CustomerAuth {
+  id: string;
+  email: string;
+  title: string | null;
+  first_name: string | null;
+  last_name: string | null;
+  full_name: string | null;
+}
 
 // --- Interfaces ---
 interface QuizOption {
@@ -56,9 +68,14 @@ interface Answers {
 }
 
 export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void }) {
+  const router = useRouter();
+
   // --- State ---
   const [quizData, setQuizData] = useState<QuizData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [customer, setCustomer] = useState<CustomerAuth | null>(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [showAuthGate, setShowAuthGate] = useState(false);
 
   // Navigation State
   const [currentStep, setCurrentStep] = useState<'intro' | 'contact' | number>('intro');
@@ -92,6 +109,46 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
     };
     fetchQuiz();
   }, []);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const response = await fetch('/api/customer/check-auth', {
+          credentials: 'include',
+        });
+        if (response.ok) {
+          const data = await response.json();
+          if (data.authenticated && data.customer) {
+            setCustomer(data.customer);
+            if (data.customer.title === 'Herr' || data.customer.title === 'Frau') {
+              setTitle(data.customer.title);
+            }
+            if (data.customer.first_name) setFirstName(data.customer.first_name);
+            if (data.customer.last_name) setLastName(data.customer.last_name);
+            if (data.customer.email) setEmail(data.customer.email);
+          } else {
+            setCustomer(null);
+          }
+        } else {
+          setCustomer(null);
+        }
+      } catch {
+        setCustomer(null);
+      } finally {
+        setAuthChecked(true);
+      }
+    };
+    checkAuth();
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/customer/logout', { method: 'POST', credentials: 'include' });
+      setCustomer(null);
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  };
 
   // --- Handlers ---
   const handleAnswerChange = (questionId: string, value: string, isMultiple: boolean) => {
@@ -156,13 +213,19 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
   };
 
   const handleSubmit = async () => {
+    // Require a customer account before submitting
+    if (!customer) {
+      setShowAuthGate(true);
+      return;
+    }
+
     setSubmitting(true);
     try {
       await onSubmit({
-        participant_email: email,
-        title,
-        first_name: firstName,
-        last_name: lastName,
+        participant_email: email || customer.email,
+        title: title || customer.title,
+        first_name: firstName || customer.first_name,
+        last_name: lastName || customer.last_name,
         answers,
       });
     } catch (error) {
@@ -214,7 +277,7 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
     <div className="min-h-screen bg-[#f5f8fb] flex flex-col items-center p-4 sm:p-6 lg:p-8 font-sans">
 
       {/* Mobile Header Logo */}
-      <div className="mb-8 w-full max-w-3xl flex justify-center md:justify-start">
+      <div className="mb-8 w-full max-w-3xl flex items-center justify-between gap-4">
         <Link href="https://kmu-beratungen.ch" target="_blank" rel="noreferrer" aria-label="KMU Beratungen öffnen" className="relative block h-12 w-32 rounded-lg transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
           <Image
             src="https://static.wixstatic.com/media/1e62fc_f1c82ba099ea4969ba74031c70a9628a~mv2.png"
@@ -223,7 +286,79 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
             className="object-contain object-left"
           />
         </Link>
+
+        {authChecked && (
+          <div className="flex items-center gap-2">
+            {customer ? (
+              <>
+                <span className="hidden sm:inline text-sm text-slate-600 truncate max-w-[180px]">
+                  {customer.full_name || customer.email}
+                </span>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleLogout}
+                  className="text-slate-500 hover:text-slate-900"
+                >
+                  <LogOut className="h-4 w-4 mr-1" />
+                  Abmelden
+                </Button>
+              </>
+            ) : (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="rounded-xl border-blue-200 text-blue-900"
+                onClick={() => router.push('/login?returnTo=/')}
+              >
+                <LogIn className="h-4 w-4 mr-1" />
+                Anmelden
+              </Button>
+            )}
+          </div>
+        )}
       </div>
+
+      {/* Auth required modal before submit */}
+      {showAuthGate && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl animate-in zoom-in-95 duration-200">
+            <div className="mb-6 text-center space-y-2">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
+                <ShieldCheck className="h-7 w-7" />
+              </div>
+              <h3 className="text-2xl font-bold text-blue-950">Konto erforderlich</h3>
+              <p className="text-slate-500">
+                Bitte melden Sie sich an oder erstellen Sie ein Konto, bevor Sie den Sales-Check absenden.
+              </p>
+            </div>
+            <div className="space-y-3">
+              <Button
+                className="h-12 w-full rounded-xl bg-blue-900 hover:bg-blue-800"
+                onClick={() => router.push('/login?returnTo=/')}
+              >
+                Anmelden
+              </Button>
+              <Button
+                variant="outline"
+                className="h-12 w-full rounded-xl"
+                onClick={() => router.push('/signup?returnTo=/')}
+              >
+                Konto erstellen
+              </Button>
+              <Button
+                variant="ghost"
+                className="h-11 w-full rounded-xl text-slate-500"
+                onClick={() => setShowAuthGate(false)}
+              >
+                Zurück zum Quiz
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="w-full max-w-3xl relative">
 

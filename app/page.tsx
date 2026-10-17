@@ -11,20 +11,29 @@ export default function Home() {
       const response = await fetch('/api/submit-survey', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify(answers),
       });
 
-      if (!response.ok) throw new Error('Senden fehlgeschlagen');
+      const data = await response.json().catch(() => ({}));
 
-      const data = await response.json();
+      if (response.status === 401 || data?.code === 'AUTH_REQUIRED') {
+        router.push('/login?returnTo=/');
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(data?.error || 'Senden fehlgeschlagen');
+      }
+
       const email = data?.email || '';
       const smId = data?.submissionId || '';
 
       // Use query params and encode the email
       router.push(`/quiz/thank-you?submissionId=${smId}&email=${encodeURIComponent(email)}`);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error submitting survey:', error);
-      alert('Senden fehlgeschlagen. Bitte versuchen Sie es erneut.');
+      alert(error?.message || 'Senden fehlgeschlagen. Bitte versuchen Sie es erneut.');
     }
   };
 

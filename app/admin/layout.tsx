@@ -14,6 +14,7 @@ import {
   Menu,
   X,
   User,
+  Users,
   Settings,
   Zap,
   TrendingUp,
@@ -105,6 +106,7 @@ export default function AdminLayout({
   // Navigation Configuration
   const navItems = [
     { name: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
+    { name: 'Kundenportal', href: '/admin/customers', icon: Users },
     { name: 'Quiz-Verwaltung', href: '/admin/quiz', icon: FileText },
     { name: 'Eingaben', href: '/admin/submissions', icon: Inbox },
     { name: 'Auswertungen', href: '/admin/evaluations', icon: BarChart3 },
@@ -169,7 +171,9 @@ export default function AdminLayout({
         {/* Main Items */}
         <div className="px-3 space-y-1">
           {navItems.map((item) => {
-            const isActive = pathname === item.href
+            const isActive =
+              pathname === item.href ||
+              (item.href !== '/admin/dashboard' && pathname.startsWith(item.href + '/'))
             const Icon = item.icon
 
             return (
@@ -322,7 +326,9 @@ export default function AdminLayout({
         <header className="hidden md:flex sticky top-0 z-30 h-16 items-center justify-between border-b border-slate-200 bg-white/80 px-8 backdrop-blur-md">
           <div>
             <h1 className="text-xl font-bold text-slate-800 capitalize tracking-tight">
-              {navItems.find(i => i.href === pathname)?.name || 'Dashboard'}
+              {navItems.find(i => pathname === i.href || (i.href !== '/admin/dashboard' && pathname.startsWith(i.href + '/')))?.name
+                || navItems.find(i => i.href === pathname)?.name
+                || 'Dashboard'}
             </h1>
           </div>
           <div className="flex items-center gap-3">

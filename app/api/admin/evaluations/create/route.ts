@@ -60,11 +60,19 @@ export async function POST(request: NextRequest) {
       }
     )
 
-    // Create evaluation record
+    // Resolve customer_id from the linked submission
+    const { data: submissionRow } = await supabase
+      .from('quiz_submissions')
+      .select('customer_id')
+      .eq('id', body.submissionId)
+      .maybeSingle()
+
+    // Create evaluation record linked to customer when available
     const { data, error } = await supabase
       .from('evaluation_results')
       .insert({
         submission_id: body.submissionId,
+        customer_id: submissionRow?.customer_id || null,
         fitness_level_score: body.fitnessLevelScore,
         readiness_score: body.readinessScore,
         recommended_program: body.recommendedProgram,

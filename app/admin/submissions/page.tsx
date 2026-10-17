@@ -25,6 +25,9 @@ interface Submission {
   patient_name: string | null
   patient_email: string | null
   participant_email: string | null
+  customer_id?: string | null
+  customer_name?: string | null
+  customer_email?: string | null
   partial_evaluation_sent?: boolean | null
   full_evaluation_pending?: boolean | null
   full_evaluation_approved?: boolean | null
@@ -232,14 +235,22 @@ export default function SubmissionsPage() {
                           </div>
                           <div className="flex flex-col gap-0.5">
                             <span className="font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
-                              {submission.patient_name || 'Unbekannt'}
+                              {submission.patient_name || submission.customer_name || 'Unbekannt'}
                             </span>
                             <div className="flex items-center gap-1.5 text-xs text-slate-500">
                                 <Mail className="h-3 w-3" />
-                                <span className="truncate max-w-[180px]" title={submission.patient_email || submission.participant_email || ''}>
-                                    {submission.patient_email || submission.participant_email || '—'}
+                                <span className="truncate max-w-[180px]" title={submission.patient_email || submission.participant_email || submission.customer_email || ''}>
+                                    {submission.patient_email || submission.participant_email || submission.customer_email || '—'}
                                 </span>
                             </div>
+                            {submission.customer_id && (
+                              <Link
+                                href={`/admin/customers/${submission.customer_id}`}
+                                className="mt-0.5 text-[11px] font-semibold text-blue-600 hover:underline"
+                              >
+                                Kundenprofil öffnen
+                              </Link>
+                            )}
                           </div>
                         </div>
                       </td>

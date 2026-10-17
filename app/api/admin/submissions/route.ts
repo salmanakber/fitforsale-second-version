@@ -1,6 +1,6 @@
-import { createServerClient, createClient } from '@/lib/neon-supabase-compat'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
+import { neonQuery } from '@/lib/db'
 
 export async function GET() {
   try {
@@ -15,49 +15,27 @@ export async function GET() {
       )
     }
 
-
-
-    
-    // Create Supabase client
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      {
-        cookies: {
-          getAll() {
-            return cookieStore.getAll()
-          },
-          setAll(cookiesToSet) {
-            try {
-              cookiesToSet.forEach(({ name, value, options }) =>
-                cookieStore.set(name, value, options)
-              )
-            } catch (error) {
-              console.error('[v0] Error setting cookies:', error)
-            }
-          },
-        },
-      }
+    const result = await neonQuery(
+      `SELECT
+         qs.id,
+         qs.patient_name,
+         qs.patient_email,
+         qs.participant_email,
+         qs.customer_id,
+         qs.partial_evaluation_sent,
+         qs.full_evaluation_pending,
+         qs.full_evaluation_approved,
+         qs.created_at,
+         qs.submitted_at,
+         c.full_name AS customer_name,
+         c.email AS customer_email
+       FROM quiz_submissions qs
+       LEFT JOIN customers c ON c.id = qs.customer_id
+       ORDER BY COALESCE(qs.submitted_at, qs.created_at) DESC`,
     )
 
-    // Fetch all submissions
-    const { data: submissions, error } = await supabase
-      .from('quiz_submissions')
-      .select(
-        'id, patient_name, patient_email, created_at, submitted_at'
-      )
-      .order('created_at', { ascending: false })
-
-    if (error) {
-      console.error('[v0] Database error:', error)
-      return NextResponse.json(
-        { error: 'Failed to fetch submissions' },
-        { status: 500 }
-      )
-    }
-
     return NextResponse.json(
-      { submissions: submissions || [] },
+      { submissions: result.rows || [] },
       { status: 200 }
     )
   } catch (error) {

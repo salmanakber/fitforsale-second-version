@@ -13,6 +13,7 @@ import {
   getProgramByScore,
   getSafetyConcerns,
 } from '@/lib/evaluation-texts'
+import { getCustomerFromSession } from '@/lib/customer-auth'
 
 // --- Helper Functions ---
 
@@ -200,21 +201,44 @@ function generateGermanGreeting(title: string | null, firstName: string | null, 
 
 export async function POST(request: NextRequest) {
   try {
+    // Customers must be logged in before submitting the quiz
+    const customer = await getCustomerFromSession()
+    if (!customer) {
+      return NextResponse.json(
+        {
+          error: 'Bitte melden Sie sich an, bevor Sie den Sales-Check absenden.',
+          code: 'AUTH_REQUIRED',
+        },
+        { status: 401 },
+      )
+    }
+
     const body = await request.json()
-    const participantEmail = body.participant_email
-    const title = body.title || null
-    const firstName = body.first_name || null
-    const lastName = body.last_name || null
+    const participantEmail = (body.participant_email || customer.email || '').toLowerCase().trim()
+    const title = body.title || customer.title || null
+    const firstName = body.first_name || customer.first_name || null
+    const lastName = body.last_name || customer.last_name || null
     const answers = body.answers || body
 
     const participantName = firstName && lastName
       ? `${firstName} ${lastName}`.trim()
-      : body.participant_name || null
+      : body.participant_name || customer.full_name || null
 
     console.log(body)
 
     if (!participantEmail || !answers || Object.keys(answers).length === 0) {
       return NextResponse.json({ error: 'Email and answers are required' }, { status: 400 })
+    }
+
+    // Keep submission email aligned with the authenticated account
+    if (participantEmail !== customer.email.toLowerCase()) {
+      return NextResponse.json(
+        {
+          error:
+            'Die E-Mail muss mit Ihrem Konto übereinstimmen. Bitte verwenden Sie die E-Mail Ihres Kontos.',
+        },
+        { status: 400 },
+      )
     }
 
     // Create Supabase client
@@ -251,10 +275,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'A submission with this email already exists' }, { status: 409 })
     }
 
-    // Insert new submission
+    // Insert new submission linked to customer account
     const { data: submission, error: submissionError } = await supabase
       .from('quiz_submissions')
       .insert({
+        customer_id: customer.id,
         patient_name: participantName || null,
         patient_email: participantEmail,
         participant_email: participantEmail,
@@ -355,11 +380,12 @@ export async function POST(request: NextRequest) {
           const specialModifications = ''
           const personalizedRecommendations = await generateRecommendations(totalScore)
 
-          // Create evaluation record
+          // Create evaluation record linked to customer
           const { data: evaluationData, error: evalError } = await supabase
             .from('evaluation_results')
             .insert({
               submission_id: submissionId,
+              customer_id: customer.id,
               fitness_level_score: fitnessLevelScore,
               readiness_score: readinessScore,
               recommended_program: recommendedProgram,

@@ -25,6 +25,7 @@ interface SubmissionDetail {
   patient_name: string | null
   patient_email: string | null
   participant_email: string | null
+  customer_id?: string | null
   answers?: any
   submitted_at?: string | null
   partial_evaluation_sent?: boolean | null
@@ -34,12 +35,20 @@ interface SubmissionDetail {
   created_at: string
 }
 
+interface LinkedCustomer {
+  id: string
+  full_name: string | null
+  email: string | null
+  auth_provider?: string | null
+}
+
 export default function SubmissionDetailPage() {
   const params = useParams()
   const router = useRouter()
   const submissionId = params.id as string
   
   const [submission, setSubmission] = useState<SubmissionDetail | null>(null)
+  const [linkedCustomer, setLinkedCustomer] = useState<LinkedCustomer | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [isApproving, setIsApproving] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -54,6 +63,7 @@ export default function SubmissionDetailPage() {
         if (response.ok) {
           const data = await response.json()
           setSubmission(data.submission)
+          setLinkedCustomer(data.customer || null)
           setLoadError(null)
         } else {
           const err = await response.json().catch(() => null)
@@ -177,8 +187,8 @@ export default function SubmissionDetailPage() {
     return { grouped, totalQuestions }
   }
 
-  const participantEmail = submission?.patient_email || submission?.participant_email || '-'
-  const participantName = submission?.patient_name || 'Unbekannter Teilnehmer'
+  const participantEmail = submission?.patient_email || submission?.participant_email || linkedCustomer?.email || '-'
+  const participantName = submission?.patient_name || linkedCustomer?.full_name || 'Unbekannter Teilnehmer'
   const answerData = getGroupedAnswers()
 
   if (isLoading) {
@@ -279,6 +289,14 @@ export default function SubmissionDetailPage() {
                   {getInitials(participantName)}
                 </div>
                 <h3 className="font-semibold text-slate-900">{participantName}</h3>
+                {linkedCustomer?.id && (
+                  <Link
+                    href={`/admin/customers/${linkedCustomer.id}`}
+                    className="mt-2 text-xs font-semibold text-blue-600 hover:underline"
+                  >
+                    Kundenprofil öffnen
+                  </Link>
+                )}
               </div>
               
               <div className="space-y-3">

@@ -1,6 +1,6 @@
-import { createServerClient, createClient } from '@/lib/neon-supabase-compat'
 import { cookies } from 'next/headers'
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
+import { neonQuery } from '@/lib/db'
 
 export async function GET() {
   try {
@@ -15,59 +15,26 @@ export async function GET() {
       )
     }
 
-    // Create Supabase client
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          getAll() {
-            return cookieStore.getAll()
-          },
-          setAll(cookiesToSet) {
-            try {
-              cookiesToSet.forEach(({ name, value, options }) =>
-                cookieStore.set(name, value, options)
-              )
-            } catch (error) {
-              console.error('[v0] Error setting cookies:', error)
-            }
-          },
-        },
-      }
+    const result = await neonQuery(
+      `SELECT
+         er.id,
+         er.submission_id,
+         er.customer_id,
+         er.recommended_program,
+         er.fitness_level_score,
+         er.readiness_score,
+         er.evaluation_completed_at,
+         er.created_at,
+         COALESCE(c.full_name, qs.patient_name, qs.participant_email, 'Unbekannt') AS patient_name,
+         COALESCE(c.email, qs.participant_email, qs.patient_email) AS patient_email
+       FROM evaluation_results er
+       LEFT JOIN customers c ON c.id = er.customer_id
+       LEFT JOIN quiz_submissions qs ON qs.id = er.submission_id
+       ORDER BY er.created_at DESC`,
     )
 
-    // Fetch all evaluations with submission data
-    const { data: evaluations, error } = await supabase
-      .from('evaluation_results')
-      .select(`
-    id,
-    submission_id,
-    recommended_program,
-    fitness_level_score,
-    readiness_score,
-    evaluation_completed_at,
-    created_at
-  `)
-      .order('created_at', { ascending: false })
-
-
-    if (error) {
-      console.error('[v0] Database error:', error)
-      return NextResponse.json(
-        { error: 'Failed to fetch evaluations' },
-        { status: 500 }
-      )
-    }
-
-    // Map the data to include patient_name
-    const mappedEvaluations = evaluations?.map((evaluation: any) => ({
-      ...evaluation,
-      patient_name: 'Unbekannt',
-    })) || []
-
     return NextResponse.json(
-      { evaluations: mappedEvaluations },
+      { evaluations: result.rows || [] },
       { status: 200 }
     )
   } catch (error) {

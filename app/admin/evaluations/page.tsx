@@ -18,7 +18,9 @@ import { cn } from '@/lib/utils'
 interface Evaluation {
   id: string
   submission_id: string
+  customer_id?: string | null
   patient_name: string
+  patient_email?: string | null
   recommended_program: string
   fitness_level_score: number
   readiness_score: number
@@ -153,9 +155,19 @@ export default function EvaluationsPage() {
                         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600 ring-2 ring-white shadow-sm">
                             {getInitials(evaluation.patient_name)}
                         </div>
-                        <span className="font-medium text-slate-900">
-                          {evaluation.patient_name}
-                        </span>
+                        <div className="flex flex-col">
+                          <span className="font-medium text-slate-900">
+                            {evaluation.patient_name}
+                          </span>
+                          {evaluation.customer_id && (
+                            <Link
+                              href={`/admin/customers/${evaluation.customer_id}`}
+                              className="text-[11px] font-semibold text-blue-600 hover:underline"
+                            >
+                              Kundenprofil
+                            </Link>
+                          )}
+                        </div>
                       </div>
                     </td>
 
