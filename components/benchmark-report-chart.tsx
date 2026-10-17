@@ -75,7 +75,7 @@ export function BenchmarkReportChart({ submissionId }: BenchmarkReportChartProps
         setError(null)
       } catch (err) {
         console.error('Benchmark Error:', err)
-        setError('Daten konnten nicht visualisiert werden.')
+        setError('Daten konnten nicht visualisiert werden...')
       } finally {
         setIsLoading(false)
       }
