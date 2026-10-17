@@ -4,14 +4,7 @@ import {
   createCustomerSessionToken,
   customerSessionCookieOptions,
 } from '@/lib/customer-auth'
-
-function getAppUrl(request: NextRequest): string {
-  return (
-    process.env.NEXT_PUBLIC_APP_URL ||
-    process.env.APP_URL ||
-    request.nextUrl.origin
-  ).replace(/\/$/, '')
-}
+import { cleanEnv, getAppUrl, getGoogleRedirectUri } from '@/lib/oauth-utils'
 
 export async function GET(request: NextRequest) {
   const appUrl = getAppUrl(request)
@@ -23,7 +16,9 @@ export async function GET(request: NextRequest) {
 
     if (oauthError) {
       return NextResponse.redirect(
-        `${appUrl}/login?error=${encodeURIComponent('Google-Anmeldung abgebrochen')}`,
+        `${appUrl}/login?error=${encodeURIComponent(
+          `Google: ${oauthError}. Prüfen Sie die Redirect-URI in der Google Console.`,
+        )}`,
       )
     }
 
@@ -33,12 +28,12 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    const clientId = process.env.GOOGLE_CLIENT_ID
-    const clientSecret = process.env.GOOGLE_CLIENT_SECRET
+    const clientId = cleanEnv(process.env.GOOGLE_CLIENT_ID)
+    const clientSecret = cleanEnv(process.env.GOOGLE_CLIENT_SECRET)
 
     if (!clientId || !clientSecret) {
       return NextResponse.redirect(
-        `${appUrl}/login?error=${encodeURIComponent('Google OAuth nicht konfiguriert')}`,
+        `${appUrl}/login?error=${encodeURIComponent('Google OAuth Env-Variablen fehlen')}`,
       )
     }
 
@@ -56,7 +51,8 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    const redirectUri = `${appUrl}/api/auth/google/callback`
+    // MUST match exactly the redirect_uri used in /api/auth/google
+    const redirectUri = getGoogleRedirectUri(request)
 
     const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
@@ -71,9 +67,12 @@ export async function GET(request: NextRequest) {
     })
 
     if (!tokenResponse.ok) {
-      console.error('[google] token exchange failed', await tokenResponse.text())
+      const errText = await tokenResponse.text()
+      console.error('[google] token exchange failed', errText, { redirectUri })
       return NextResponse.redirect(
-        `${appUrl}/login?error=${encodeURIComponent('Google Token-Austausch fehlgeschlagen')}`,
+        `${appUrl}/login?error=${encodeURIComponent(
+          `Token-Austausch fehlgeschlagen. Redirect-URI muss exakt sein: ${redirectUri}`,
+        )}`,
       )
     }
 
@@ -96,7 +95,9 @@ export async function GET(request: NextRequest) {
     if (!profileResponse.ok) {
       console.error('[google] profile fetch failed', await profileResponse.text())
       return NextResponse.redirect(
-        `${appUrl}/login?error=${encodeURIComponent('Google-Profil konnte nicht geladen werden')}`,
+        `${appUrl}/login?error=${encodeURIComponent(
+          'Google-Profil konnte nicht geladen werden',
+        )}`,
       )
     }
 
@@ -117,7 +118,6 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    // Prefer match by google_id, then by email
     let customerResult = await neonQuery<{
       id: string
       email: string
@@ -157,12 +157,18 @@ export async function GET(request: NextRequest) {
          RETURNING id, email`,
         [email, googleId, firstName, lastName, fullName],
       )
-      customer = inserted.rows[0] as { id: string; email: string; is_active: boolean }
+      customer = inserted.rows[0] as {
+        id: string
+        email: string
+        is_active: boolean
+      }
     }
 
     if (!customer) {
       return NextResponse.redirect(
-        `${appUrl}/login?error=${encodeURIComponent('Konto konnte nicht erstellt werden')}`,
+        `${appUrl}/login?error=${encodeURIComponent(
+          'Konto konnte nicht erstellt werden',
+        )}`,
       )
     }
 

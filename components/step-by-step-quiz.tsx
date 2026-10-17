@@ -16,9 +16,7 @@ import {
   Loader2,
   Check,
   User,
-  ShieldCheck,
-  LogOut,
-  LogIn
+  LogOut
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -75,7 +73,6 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
   const [loading, setLoading] = useState(true);
   const [customer, setCustomer] = useState<CustomerAuth | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
-  const [showAuthGate, setShowAuthGate] = useState(false);
 
   // Navigation State
   const [currentStep, setCurrentStep] = useState<'intro' | 'contact' | number>('intro');
@@ -127,28 +124,39 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
             if (data.customer.last_name) setLastName(data.customer.last_name);
             if (data.customer.email) setEmail(data.customer.email);
           } else {
-            setCustomer(null);
+            // Must sign in before starting the quiz
+            router.replace('/login?returnTo=/');
+            return;
           }
         } else {
-          setCustomer(null);
+          router.replace('/login?returnTo=/');
+          return;
         }
       } catch {
-        setCustomer(null);
+        router.replace('/login?returnTo=/');
+        return;
       } finally {
         setAuthChecked(true);
       }
     };
     checkAuth();
-  }, []);
+  }, [router]);
 
   const handleLogout = async () => {
     try {
       await fetch('/api/customer/logout', { method: 'POST', credentials: 'include' });
       setCustomer(null);
+      router.push('/login?returnTo=/');
     } catch (error) {
       console.error('Logout error:', error);
     }
   };
+
+  const displayName =
+    customer?.full_name ||
+    [customer?.first_name, customer?.last_name].filter(Boolean).join(' ') ||
+    [firstName, lastName].filter(Boolean).join(' ') ||
+    '';
 
   // --- Handlers ---
   const handleAnswerChange = (questionId: string, value: string, isMultiple: boolean) => {
@@ -172,7 +180,14 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (currentStep === 'intro') {
-      setCurrentStep('contact');
+      // If profile is already complete from account, skip contact form
+      const hasCompleteProfile =
+        Boolean(title) &&
+        Boolean(firstName.trim()) &&
+        Boolean(lastName.trim()) &&
+        Boolean(email.trim()) &&
+        validateEmail(email);
+      setCurrentStep(hasCompleteProfile ? 0 : 'contact');
     }
     else if (currentStep === 'contact') {
       // Validate Contact Form
@@ -207,15 +222,20 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
       if (prevStep >= 0) {
         setCurrentStep(prevStep);
       } else {
-        setCurrentStep('contact');
+        // Return to intro if profile was complete; otherwise contact
+        const hasCompleteProfile =
+          Boolean(title) &&
+          Boolean(firstName.trim()) &&
+          Boolean(lastName.trim()) &&
+          Boolean(email.trim());
+        setCurrentStep(hasCompleteProfile ? 'intro' : 'contact');
       }
     }
   };
 
   const handleSubmit = async () => {
-    // Require a customer account before submitting
     if (!customer) {
-      setShowAuthGate(true);
+      router.push('/login?returnTo=/');
       return;
     }
 
@@ -236,11 +256,13 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
   };
 
   // --- Loading State ---
-  if (loading || !quizData) {
+  if (loading || !quizData || !authChecked || !customer) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 gap-4">
         <Loader2 className="h-10 w-10 animate-spin text-blue-900" />
-        <p className="text-slate-500 font-medium">Lade Quiz...</p>
+        <p className="text-slate-500 font-medium">
+          {!authChecked || !customer ? 'Anmeldung wird geprüft...' : 'Lade Quiz...'}
+        </p>
       </div>
     );
   }
@@ -287,78 +309,22 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
           />
         </Link>
 
-        {authChecked && (
-          <div className="flex items-center gap-2">
-            {customer ? (
-              <>
-                <span className="hidden sm:inline text-sm text-slate-600 truncate max-w-[180px]">
-                  {customer.full_name || customer.email}
-                </span>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={handleLogout}
-                  className="text-slate-500 hover:text-slate-900"
-                >
-                  <LogOut className="h-4 w-4 mr-1" />
-                  Abmelden
-                </Button>
-              </>
-            ) : (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="rounded-xl border-blue-200 text-blue-900"
-                onClick={() => router.push('/login?returnTo=/')}
-              >
-                <LogIn className="h-4 w-4 mr-1" />
-                Anmelden
-              </Button>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Auth required modal before submit */}
-      {showAuthGate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl animate-in zoom-in-95 duration-200">
-            <div className="mb-6 text-center space-y-2">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
-                <ShieldCheck className="h-7 w-7" />
-              </div>
-              <h3 className="text-2xl font-bold text-blue-950">Konto erforderlich</h3>
-              <p className="text-slate-500">
-                Bitte melden Sie sich an oder erstellen Sie ein Konto, bevor Sie den Sales-Check absenden.
-              </p>
-            </div>
-            <div className="space-y-3">
-              <Button
-                className="h-12 w-full rounded-xl bg-blue-900 hover:bg-blue-800"
-                onClick={() => router.push('/login?returnTo=/')}
-              >
-                Anmelden
-              </Button>
-              <Button
-                variant="outline"
-                className="h-12 w-full rounded-xl"
-                onClick={() => router.push('/signup?returnTo=/')}
-              >
-                Konto erstellen
-              </Button>
-              <Button
-                variant="ghost"
-                className="h-11 w-full rounded-xl text-slate-500"
-                onClick={() => setShowAuthGate(false)}
-              >
-                Zurück zum Quiz
-              </Button>
-            </div>
-          </div>
+        <div className="flex items-center gap-2">
+          <span className="hidden sm:inline text-sm text-slate-600 truncate max-w-[180px]">
+            {displayName || customer.email}
+          </span>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={handleLogout}
+            className="text-slate-500 hover:text-slate-900"
+          >
+            <LogOut className="h-4 w-4 mr-1" />
+            Abmelden
+          </Button>
         </div>
-      )}
+      </div>
 
       <div className="w-full max-w-3xl relative">
 
@@ -394,6 +360,40 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
                   <p className="text-lg text-slate-600 leading-relaxed">
                     {quizData.intro.description}
                   </p>
+                </div>
+
+                {/* Logged-in customer details */}
+                <div className="w-full max-w-md rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-slate-50 p-5 text-left shadow-sm">
+                  <p className="mb-3 text-xs font-bold uppercase tracking-wider text-blue-700">
+                    Angemeldet als
+                  </p>
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-900 text-sm font-bold text-white">
+                      {(displayName || customer.email || '?')
+                        .split(' ')
+                        .map((n) => n[0])
+                        .join('')
+                        .substring(0, 2)
+                        .toUpperCase()}
+                    </div>
+                    <div className="min-w-0 space-y-1">
+                      {displayName && (
+                        <p className="truncate text-lg font-semibold text-blue-950">
+                          {title ? `${title} ` : ''}
+                          {displayName}
+                        </p>
+                      )}
+                      <p className="flex items-center gap-1.5 truncate text-sm text-slate-600">
+                        <Mail className="h-3.5 w-3.5 shrink-0" />
+                        {email || customer.email}
+                      </p>
+                      {(!firstName || !lastName) && (
+                        <p className="pt-1 text-xs text-amber-700">
+                          Bitte ergänzen Sie im nächsten Schritt noch Ihre Kontaktdaten.
+                        </p>
+                      )}
+                    </div>
+                  </div>
                 </div>
 
                 <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-6 py-2.5 text-blue-800 font-semibold text-sm">

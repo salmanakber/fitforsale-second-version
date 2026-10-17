@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Loader2, Mail, Lock, User, ArrowRight } from 'lucide-react'
+import { Loader2, Mail, Lock, User, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 function GoogleIcon({ className }: { className?: string }) {
@@ -93,181 +93,240 @@ function SignupForm() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-md space-y-8">
-      <div className="space-y-2 text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-blue-950">Konto erstellen</h1>
-        <p className="text-slate-500">
-          Registrieren Sie sich, um den Fit4Sale Sales-Check abzuschicken.
+    <div className="container relative min-h-screen flex-col items-center justify-center grid lg:max-w-none lg:grid-cols-2 lg:px-0">
+      <div className="relative hidden h-full min-h-screen flex-col overflow-hidden bg-[#0B1120] p-10 text-white lg:flex">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-600/30 via-transparent to-transparent" />
+        <div className="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl" />
+
+        <div className="relative z-20 flex items-center gap-3">
+          <div className="flex size-12 items-center justify-center rounded-2xl bg-blue-600 text-sm font-black text-white shadow-lg shadow-blue-900/40">
+            F4S
+          </div>
+          <div className="leading-none">
+            <p className="text-xl font-extrabold tracking-tight">
+              Fit<span className="text-blue-400">4</span>Sale
+            </p>
+            <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-400">
+              Konto erstellen
+            </p>
+          </div>
+        </div>
+
+        <div className="relative z-20 my-auto max-w-md space-y-6">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-blue-100">
+            <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
+            Kostenlos registrieren
+          </div>
+          <h2 className="text-4xl font-bold leading-tight tracking-tight">
+            Erstellen Sie Ihr Kundenkonto
+          </h2>
+          <p className="text-base leading-relaxed text-slate-300">
+            Mit einem Konto starten Sie den Sales-Check und erhalten Ihre Auswertung
+            persönlich zugestellt.
+          </p>
+          <ul className="space-y-3 text-sm text-slate-300">
+            {[
+              'Schnell mit Google registrieren',
+              'Oder mit E-Mail und Passwort',
+              'Daten bleiben für Ihre Auswertung gespeichert',
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="relative z-20 text-xs text-slate-500">
+          KMU-Beratungen · Fit4Sale
         </p>
       </div>
 
-      {generalError && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          {generalError}
-        </div>
-      )}
+      <div className="flex min-h-screen items-center justify-center bg-[#f5f8fb] p-6 lg:p-10">
+        <div className="mx-auto w-full max-w-[440px] space-y-6">
+          <div className="space-y-2 text-center lg:text-left">
+            <div className="mb-5 flex items-center justify-center gap-2 lg:hidden">
+              <div className="flex size-10 items-center justify-center rounded-xl bg-blue-600 text-xs font-black text-white">
+                F4S
+              </div>
+              <p className="text-lg font-extrabold text-blue-950">
+                Fit<span className="text-blue-600">4</span>Sale
+              </p>
+            </div>
+            <h1 className="text-3xl font-bold tracking-tight text-blue-950">Registrieren</h1>
+            <p className="text-slate-500">Erstellen Sie Ihr Konto, um den Sales-Check zu starten.</p>
+          </div>
 
-      <Button
-        type="button"
-        variant="outline"
-        className="h-12 w-full gap-3 rounded-xl border-slate-200 bg-white text-slate-800 hover:bg-slate-50"
-        onClick={() => {
-          window.location.href = `/api/auth/google?returnTo=${encodeURIComponent(returnTo)}`
-        }}
-      >
-        <GoogleIcon className="h-5 w-5" />
-        Mit Google registrieren
-      </Button>
+          {generalError && (
+            <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {generalError}
+            </div>
+          )}
 
-      <div className="relative">
-        <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t border-slate-200" />
-        </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-[#f5f8fb] px-3 text-slate-400">oder mit E-Mail</span>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-12 w-full gap-3 rounded-2xl border-slate-200 bg-white text-base font-semibold text-slate-800 shadow-sm hover:bg-white"
+            onClick={() => {
+              window.location.href = `/api/auth/google?returnTo=${encodeURIComponent(returnTo)}`
+            }}
+          >
+            <GoogleIcon className="h-5 w-5" />
+            Mit Google / Gmail registrieren
+          </Button>
+
+          <div className="relative">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t border-slate-200" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-[#f5f8fb] px-3 font-medium tracking-wider text-slate-400">
+                oder mit E-Mail
+              </span>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-3.5">
+            <div>
+              <Label className="mb-2 block text-slate-700">Anrede</Label>
+              <div className="grid grid-cols-2 gap-3">
+                {(['Herr', 'Frau'] as const).map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => setTitle(option)}
+                    className={cn(
+                      'rounded-2xl border-2 py-2.5 text-sm font-medium transition-all',
+                      title === option
+                        ? 'border-blue-600 bg-blue-50 text-blue-900'
+                        : 'border-slate-200 bg-white text-slate-500 hover:border-blue-200',
+                    )}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <Label htmlFor="firstName">Vorname</Label>
+                <div className="relative">
+                  <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Input
+                    id="firstName"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    className="h-11 rounded-2xl border-slate-200 bg-white pl-10 shadow-sm"
+                    placeholder="Max"
+                  />
+                </div>
+                {errors.firstName && <p className="text-xs text-red-500">{errors.firstName}</p>}
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="lastName">Nachname</Label>
+                <Input
+                  id="lastName"
+                  value={lastName}
+                  onChange={(e) => setLastName(e.target.value)}
+                  className="h-11 rounded-2xl border-slate-200 bg-white shadow-sm"
+                  placeholder="Mustermann"
+                />
+                {errors.lastName && <p className="text-xs text-red-500">{errors.lastName}</p>}
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="email">E-Mail</Label>
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="h-11 rounded-2xl border-slate-200 bg-white pl-10 shadow-sm"
+                  placeholder="name@beispiel.de"
+                  autoComplete="email"
+                />
+              </div>
+              {errors.email && <p className="text-xs text-red-500">{errors.email}</p>}
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="password">Passwort</Label>
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="h-11 rounded-2xl border-slate-200 bg-white pl-10 shadow-sm"
+                  placeholder="Mindestens 6 Zeichen"
+                  autoComplete="new-password"
+                />
+              </div>
+              {errors.password && <p className="text-xs text-red-500">{errors.password}</p>}
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="confirmPassword">Passwort bestätigen</Label>
+              <Input
+                id="confirmPassword"
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className="h-11 rounded-2xl border-slate-200 bg-white shadow-sm"
+                placeholder="Passwort wiederholen"
+                autoComplete="new-password"
+              />
+              {errors.confirmPassword && (
+                <p className="text-xs text-red-500">{errors.confirmPassword}</p>
+              )}
+            </div>
+
+            <Button
+              type="submit"
+              disabled={isLoading}
+              className="h-12 w-full rounded-2xl bg-blue-900 text-base font-semibold shadow-lg shadow-blue-900/20 hover:bg-blue-800"
+            >
+              {isLoading ? (
+                <Loader2 className="h-5 w-5 animate-spin" />
+              ) : (
+                <>
+                  Konto erstellen <ArrowRight className="ml-2 h-4 w-4" />
+                </>
+              )}
+            </Button>
+          </form>
+
+          <p className="text-center text-sm text-slate-500">
+            Bereits ein Konto?{' '}
+            <Link
+              href={`/login?returnTo=${encodeURIComponent(returnTo)}`}
+              className="font-semibold text-blue-700 hover:underline"
+            >
+              Anmelden
+            </Link>
+          </p>
         </div>
       </div>
-
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <Label className="mb-2 block">Anrede</Label>
-          <div className="grid grid-cols-2 gap-3">
-            {(['Herr', 'Frau'] as const).map((option) => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => setTitle(option)}
-                className={cn(
-                  'rounded-xl border-2 py-2.5 text-sm font-medium transition-all',
-                  title === option
-                    ? 'border-blue-600 bg-blue-50 text-blue-900'
-                    : 'border-slate-100 bg-white text-slate-500 hover:border-blue-200',
-                )}
-              >
-                {option}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-2">
-            <Label htmlFor="firstName">Vorname</Label>
-            <div className="relative">
-              <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <Input
-                id="firstName"
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
-                className="h-11 rounded-xl pl-10"
-                placeholder="Max"
-              />
-            </div>
-            {errors.firstName && <p className="text-xs text-red-500">{errors.firstName}</p>}
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="lastName">Nachname</Label>
-            <Input
-              id="lastName"
-              value={lastName}
-              onChange={(e) => setLastName(e.target.value)}
-              className="h-11 rounded-xl"
-              placeholder="Mustermann"
-            />
-            {errors.lastName && <p className="text-xs text-red-500">{errors.lastName}</p>}
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="email">E-Mail</Label>
-          <div className="relative">
-            <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <Input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="h-11 rounded-xl pl-10"
-              placeholder="name@beispiel.de"
-              autoComplete="email"
-            />
-          </div>
-          {errors.email && <p className="text-xs text-red-500">{errors.email}</p>}
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="password">Passwort</Label>
-          <div className="relative">
-            <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <Input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="h-11 rounded-xl pl-10"
-              placeholder="Mindestens 6 Zeichen"
-              autoComplete="new-password"
-            />
-          </div>
-          {errors.password && <p className="text-xs text-red-500">{errors.password}</p>}
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="confirmPassword">Passwort bestätigen</Label>
-          <Input
-            id="confirmPassword"
-            type="password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            className="h-11 rounded-xl"
-            placeholder="Passwort wiederholen"
-            autoComplete="new-password"
-          />
-          {errors.confirmPassword && (
-            <p className="text-xs text-red-500">{errors.confirmPassword}</p>
-          )}
-        </div>
-
-        <Button
-          type="submit"
-          disabled={isLoading}
-          className="h-12 w-full rounded-xl bg-blue-900 text-base font-semibold hover:bg-blue-800"
-        >
-          {isLoading ? (
-            <Loader2 className="h-5 w-5 animate-spin" />
-          ) : (
-            <>
-              Registrieren <ArrowRight className="ml-2 h-4 w-4" />
-            </>
-          )}
-        </Button>
-      </form>
-
-      <p className="text-center text-sm text-slate-500">
-        Bereits ein Konto?{' '}
-        <Link
-          href={`/login?returnTo=${encodeURIComponent(returnTo)}`}
-          className="font-semibold text-blue-700 hover:underline"
-        >
-          Anmelden
-        </Link>
-      </p>
     </div>
   )
 }
 
 export default function SignupPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f5f8fb] px-4 py-12">
-      <Suspense
-        fallback={
-          <div className="flex items-center gap-2 text-slate-500">
-            <Loader2 className="h-5 w-5 animate-spin" /> Laden...
-          </div>
-        }
-      >
-        <SignupForm />
-      </Suspense>
-    </main>
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center gap-2 bg-[#f5f8fb] text-slate-500">
+          <Loader2 className="h-5 w-5 animate-spin" /> Laden...
+        </div>
+      }
+    >
+      <SignupForm />
+    </Suspense>
   )
 }
