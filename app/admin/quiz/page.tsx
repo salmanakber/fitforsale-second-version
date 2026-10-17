@@ -108,6 +108,15 @@ export default function QuizAdminPage() {
     setDraggedId(null);
   };
 
+  const groupedQuestions = questions.reduce<Array<{ code: string; name: string; questions: Question[] }>>((groups, question) => {
+    const code = question.group_code || 'ALLGEMEIN';
+    const name = question.group_name || 'Ohne Themenbereich';
+    const existing = groups.find((group) => group.code === code);
+    if (existing) existing.questions.push(question);
+    else groups.push({ code, name, questions: [question] });
+    return groups;
+  }, []);
+
   return (
     <div className="mx-auto max-w-5xl space-y-10 pb-12">
       
@@ -160,7 +169,19 @@ export default function QuizAdminPage() {
         </div>
       ) : (
         <div className="space-y-4">
-          {questions.map((question, index) => (
+          {groupedQuestions.map((group) => (
+            <React.Fragment key={group.code}>
+              <div className="flex items-center gap-3 pt-4 first:pt-0">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-900 text-sm font-black text-white shadow-md">{group.code}</div>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-600">Themenbereich</p>
+                  <h2 className="text-lg font-bold text-blue-950">{group.name}</h2>
+                </div>
+                <span className="ml-auto rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">{group.questions.length} Fragen</span>
+              </div>
+              {group.questions.map((question, groupIndex) => {
+                const index = questions.findIndex((item) => item.id === question.id);
+                return (
             <div
               key={question.id}
               draggable
@@ -235,6 +256,9 @@ export default function QuizAdminPage() {
                 </Button>
               </div>
             </div>
+                );
+              })}
+            </React.Fragment>
           ))}
           
           <div className="pt-4 flex justify-center">

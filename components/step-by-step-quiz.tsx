@@ -188,6 +188,20 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
   const isContactStep = currentStep === 'contact';
   const questionIndex = typeof currentStep === 'number' ? currentStep : -1;
   const currentQuestion = typeof currentStep === 'number' ? quizData.questions[currentStep] : null;
+  const groupedQuestions = quizData.questions.reduce<Array<{ code: string; name: string; questions: Question[] }>>((groups, question) => {
+    const code = question.group_code || 'ALLGEMEIN';
+    const name = question.group_name || 'Fragen';
+    const existing = groups.find((group) => group.code === code);
+    if (existing) existing.questions.push(question);
+    else groups.push({ code, name, questions: [question] });
+    return groups;
+  }, []);
+  const currentGroup = currentQuestion?.group_code
+    ? groupedQuestions.find((group) => group.code === currentQuestion.group_code)
+    : undefined;
+  const currentGroupQuestionIndex = currentGroup && currentQuestion
+    ? currentGroup.questions.findIndex((question) => question.id === currentQuestion.id) + 1
+    : 0;
   const isLastQuestion = typeof currentStep === 'number' && currentStep === totalSteps - 1;
 
   let progressPercent = 0;
@@ -396,7 +410,7 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
                 {/* Question Header */}
                 <div className="space-y-4">
                   {currentQuestion.group_name && (
-                    <div className="relative overflow-hidden rounded-[22px] border border-[#193a91] bg-gradient-to-br from-[#1d3b91] via-[#203c94] to-[#05627e] p-5 shadow-[0_14px_28px_rgba(24,55,139,0.18)]">
+                    <div className="relative overflow-hidden rounded-[22px] border border-[#193a91] bg-gradient-to-br from-[#1d3b91] via-[#203c94] to-[#05627e] p-5 shadow-[0_14px_28px_rgba(24,55,139,0.18)] ring-2 ring-yellow-400">
                       <div className="absolute inset-y-0 left-0 w-1.5 bg-blue-700" />
                       <div className="flex items-center gap-3 pl-2">
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-900 text-sm font-black text-white shadow-md shadow-blue-900/20">
