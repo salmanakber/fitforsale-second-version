@@ -5,7 +5,7 @@ interface BenchmarkData {
 }
 
 /**
- * Generate a benchmark chart as SVG string
+ * Generate a benchmark chart as SVG string c
  * Creates a black-themed chart showing IST (actual) vs Potential (benchmark)
  */
 export async function generateBenchmarkChartSVG(
