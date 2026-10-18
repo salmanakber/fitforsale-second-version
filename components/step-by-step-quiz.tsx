@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -16,9 +15,20 @@ import {
   Loader2,
   Check,
   User,
-  LogOut
+  LogOut,
+  ShieldCheck,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return '?'
+  return parts
+    .map((part) => part[0] || '')
+    .join('')
+    .substring(0, 2)
+    .toUpperCase() || '?'
+}
 
 interface CustomerAuth {
   id: string;
@@ -90,6 +100,8 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
   const [formErrors, setFormErrors] = useState<{ [key: string]: string }>({});
   const [submitting, setSubmitting] = useState(false);
 
+  const [loadError, setLoadError] = useState<string | null>(null);
+
   // --- Fetch Data ---
   useEffect(() => {
     const fetchQuiz = async () => {
@@ -97,9 +109,22 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
         const response = await fetch('/api/quiz');
         if (!response.ok) throw new Error('Failed to fetch quiz');
         const data = await response.json();
-        setQuizData(data);
+        if (!data?.intro || !Array.isArray(data?.questions)) {
+          throw new Error('Ungültige Quiz-Daten vom Server');
+        }
+        setQuizData({
+          intro: data.intro,
+          questions: data.questions.map((q: Question) => ({
+            ...q,
+            quiz_answer_options: Array.isArray(q.quiz_answer_options)
+              ? q.quiz_answer_options
+              : [],
+          })),
+        });
+        setLoadError(null);
       } catch (error) {
         console.error('Error fetching quiz:', error);
+        setLoadError('Quiz konnte nicht geladen werden. Bitte Seite neu laden.');
       } finally {
         setLoading(false);
       }
@@ -256,7 +281,7 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
   };
 
   // --- Loading State ---
-  if (loading || !quizData || !authChecked || !customer) {
+  if (loading || !authChecked || !customer) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 gap-4">
         <Loader2 className="h-10 w-10 animate-spin text-blue-900" />
@@ -267,13 +292,33 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
     );
   }
 
+  if (loadError || !quizData) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 gap-4 px-4 text-center">
+        <p className="text-lg font-semibold text-slate-800">
+          {loadError || 'Quiz nicht verfügbar'}
+        </p>
+        <Button onClick={() => window.location.reload()} className="rounded-xl bg-blue-900">
+          Neu laden
+        </Button>
+      </div>
+    );
+  }
+
   // --- Progress Logic ---
-  const totalSteps = quizData.questions.length;
+  const questions = quizData.questions || [];
+  const intro = quizData.intro || {
+    title: 'Fit4Sale Sales-Check',
+    description: '',
+    estimated_time: '',
+    button_text: 'Jetzt Starten',
+  };
+  const totalSteps = questions.length;
   const isIntro = currentStep === 'intro';
   const isContactStep = currentStep === 'contact';
   const questionIndex = typeof currentStep === 'number' ? currentStep : -1;
-  const currentQuestion = typeof currentStep === 'number' ? quizData.questions[currentStep] : null;
-  const groupedQuestions = quizData.questions.reduce<Array<{ code: string; name: string; questions: Question[] }>>((groups, question) => {
+  const currentQuestion = typeof currentStep === 'number' ? questions[currentStep] : null;
+  const groupedQuestions = questions.reduce<Array<{ code: string; name: string; questions: Question[] }>>((groups, question) => {
     const code = question.group_code || 'ALLGEMEIN';
     const name = question.group_name || 'Fragen';
     const existing = groups.find((group) => group.code === code);
@@ -300,12 +345,12 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
 
       {/* Mobile Header Logo */}
       <div className="mb-8 w-full max-w-3xl flex items-center justify-between gap-4">
-        <Link href="https://kmu-beratungen.ch" target="_blank" rel="noreferrer" aria-label="KMU Beratungen öffnen" className="relative block h-12 w-32 rounded-lg transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-          <Image
+        <Link href="https://kmu-beratungen.ch" target="_blank" rel="noreferrer" aria-label="KMU Beratungen öffnen" className="relative flex h-12 w-32 items-center rounded-lg transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             src="https://static.wixstatic.com/media/1e62fc_f1c82ba099ea4969ba74031c70a9628a~mv2.png"
             alt="Fit4Sale Logo"
-            fill
-            className="object-contain object-left"
+            className="h-12 w-auto max-w-full object-contain object-left"
           />
         </Link>
 
@@ -355,10 +400,10 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
               <div className="flex flex-col items-center text-center space-y-8 animate-in zoom-in-95 duration-500">
                 <div className="space-y-4 max-w-lg">
                   <h1 className="text-3xl md:text-5xl font-bold text-blue-950 tracking-tight leading-tight">
-                    {quizData.intro.title}
+                    {intro.title}
                   </h1>
                   <p className="text-lg text-slate-600 leading-relaxed">
-                    {quizData.intro.description}
+                    {intro.description}
                   </p>
                 </div>
 
@@ -369,12 +414,7 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
                   </p>
                   <div className="flex items-start gap-4">
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-900 text-sm font-bold text-white">
-                      {(displayName || customer.email || '?')
-                        .split(' ')
-                        .map((n) => n[0])
-                        .join('')
-                        .substring(0, 2)
-                        .toUpperCase()}
+                      {getInitials(displayName || customer.email || '?')}
                     </div>
                     <div className="min-w-0 space-y-1">
                       {displayName && (
@@ -398,7 +438,7 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
 
                 <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-6 py-2.5 text-blue-800 font-semibold text-sm">
                   <Clock className="h-4 w-4" />
-                  <span>{quizData.intro.estimated_time}</span>
+                  <span>{intro.estimated_time}</span>
                 </div>
 
                 <Button
@@ -406,7 +446,7 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
                   size="lg"
                   className="mt-4 w-full md:w-auto min-w-[200px] h-14 text-lg font-bold bg-blue-900 hover:bg-blue-800 text-white shadow-xl shadow-blue-900/20 rounded-2xl transition-transform active:scale-95"
                 >
-                  {quizData.intro.button_text || "Jetzt Starten"}
+                  {intro.button_text || "Jetzt Starten"}
                 </Button>
               </div>
             )}
@@ -585,7 +625,7 @@ export function StepByStepQuiz({ onSubmit }: { onSubmit: (answers: any) => void 
                     />
                   ) : (
                     <div className="grid grid-cols-1 gap-3">
-                      {currentQuestion.quiz_answer_options.map((option) => {
+                      {(currentQuestion.quiz_answer_options || []).map((option) => {
                         const isSelected = Array.isArray(answers[currentQuestion.id])
                           ? (answers[currentQuestion.id] as string[]).includes(option.option_value)
                           : answers[currentQuestion.id] === option.option_value;
