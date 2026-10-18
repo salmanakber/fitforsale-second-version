@@ -5,9 +5,11 @@ import {
   createCustomerSessionToken,
   customerSessionCookieOptions,
 } from '@/lib/customer-auth'
+import { ensureCustomersTable } from '@/lib/ensure-customers-table'
 
 export async function POST(request: NextRequest) {
   try {
+    await ensureCustomersTable()
     const { email, password } = await request.json()
     const normalizedEmail = String(email || '').toLowerCase().trim()
 

@@ -14,10 +14,12 @@ export async function GET(request: NextRequest) {
 
   const returnTo = request.nextUrl.searchParams.get('returnTo') || '/'
   const safeReturnTo = returnTo.startsWith('/') ? returnTo : '/'
-  const state = Buffer.from(JSON.stringify({ returnTo: safeReturnTo })).toString(
-    'base64url',
-  )
   const redirectUri = getGoogleRedirectUri(request)
+
+  // Store redirectUri in state so callback uses the EXACT same value for token exchange
+  const state = Buffer.from(
+    JSON.stringify({ returnTo: safeReturnTo, redirectUri }),
+  ).toString('base64url')
 
   const params = new URLSearchParams({
     client_id: clientId,

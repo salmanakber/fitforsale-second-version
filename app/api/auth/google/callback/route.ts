@@ -5,6 +5,13 @@ import {
   customerSessionCookieOptions,
 } from '@/lib/customer-auth'
 import { cleanEnv, getAppUrl, getGoogleRedirectUri } from '@/lib/oauth-utils'
+import { ensureCustomersTable } from '@/lib/ensure-customers-table'
+
+function loginError(appUrl: string, message: string) {
+  return NextResponse.redirect(
+    `${appUrl}/login?error=${encodeURIComponent(message)}`,
+  )
+}
 
 export async function GET(request: NextRequest) {
   const appUrl = getAppUrl(request)
@@ -15,16 +22,16 @@ export async function GET(request: NextRequest) {
     const oauthError = request.nextUrl.searchParams.get('error')
 
     if (oauthError) {
-      return NextResponse.redirect(
-        `${appUrl}/login?error=${encodeURIComponent(
-          `Google: ${oauthError}. Prüfen Sie die Redirect-URI in der Google Console.`,
-        )}`,
+      return loginError(
+        appUrl,
+        `Google: ${oauthError}. Prüfen Sie die Redirect-URI in der Google Console.`,
       )
     }
 
     if (!code) {
-      return NextResponse.redirect(
-        `${appUrl}/login?error=${encodeURIComponent('Google-Anmeldung fehlgeschlagen')}`,
+      return loginError(
+        appUrl,
+        'Kein Autorisierungscode von Google erhalten. Bitte erneut mit Google anmelden.',
       )
     }
 
@@ -32,12 +39,12 @@ export async function GET(request: NextRequest) {
     const clientSecret = cleanEnv(process.env.GOOGLE_CLIENT_SECRET)
 
     if (!clientId || !clientSecret) {
-      return NextResponse.redirect(
-        `${appUrl}/login?error=${encodeURIComponent('Google OAuth Env-Variablen fehlen')}`,
-      )
+      return loginError(appUrl, 'Google OAuth Env-Variablen fehlen in Vercel')
     }
 
     let returnTo = '/'
+    let redirectUri = getGoogleRedirectUri(request)
+
     if (stateParam) {
       try {
         const state = JSON.parse(
@@ -46,13 +53,17 @@ export async function GET(request: NextRequest) {
         if (typeof state?.returnTo === 'string' && state.returnTo.startsWith('/')) {
           returnTo = state.returnTo
         }
+        // Use the exact redirect_uri from the authorize step (required by Google)
+        if (
+          typeof state?.redirectUri === 'string' &&
+          state.redirectUri.startsWith('http')
+        ) {
+          redirectUri = state.redirectUri
+        }
       } catch {
         // ignore invalid state
       }
     }
-
-    // MUST match exactly the redirect_uri used in /api/auth/google
-    const redirectUri = getGoogleRedirectUri(request)
 
     const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
@@ -69,10 +80,17 @@ export async function GET(request: NextRequest) {
     if (!tokenResponse.ok) {
       const errText = await tokenResponse.text()
       console.error('[google] token exchange failed', errText, { redirectUri })
-      return NextResponse.redirect(
-        `${appUrl}/login?error=${encodeURIComponent(
-          `Token-Austausch fehlgeschlagen. Redirect-URI muss exakt sein: ${redirectUri}`,
-        )}`,
+      let detail = 'Token-Austausch fehlgeschlagen.'
+      try {
+        const parsed = JSON.parse(errText)
+        if (parsed?.error_description) detail = String(parsed.error_description)
+        else if (parsed?.error) detail = String(parsed.error)
+      } catch {
+        // keep default
+      }
+      return loginError(
+        appUrl,
+        `${detail} (redirect_uri=${redirectUri})`,
       )
     }
 
@@ -80,9 +98,7 @@ export async function GET(request: NextRequest) {
     const accessToken = tokenData.access_token as string | undefined
 
     if (!accessToken) {
-      return NextResponse.redirect(
-        `${appUrl}/login?error=${encodeURIComponent('Kein Google Access Token')}`,
-      )
+      return loginError(appUrl, 'Kein Google Access Token erhalten')
     }
 
     const profileResponse = await fetch(
@@ -93,12 +109,9 @@ export async function GET(request: NextRequest) {
     )
 
     if (!profileResponse.ok) {
-      console.error('[google] profile fetch failed', await profileResponse.text())
-      return NextResponse.redirect(
-        `${appUrl}/login?error=${encodeURIComponent(
-          'Google-Profil konnte nicht geladen werden',
-        )}`,
-      )
+      const errText = await profileResponse.text()
+      console.error('[google] profile fetch failed', errText)
+      return loginError(appUrl, 'Google-Profil konnte nicht geladen werden')
     }
 
     const profile = await profileResponse.json()
@@ -113,63 +126,94 @@ export async function GET(request: NextRequest) {
       : [firstName, lastName].filter(Boolean).join(' ') || null
 
     if (!email || !googleId) {
-      return NextResponse.redirect(
-        `${appUrl}/login?error=${encodeURIComponent('Google-Konto ohne E-Mail')}`,
+      return loginError(
+        appUrl,
+        'Google-Konto ohne E-Mail. Erlauben Sie den E-Mail-Zugriff.',
       )
     }
 
-    let customerResult = await neonQuery<{
-      id: string
-      email: string
-      is_active: boolean
-    }>(
-      `SELECT id, email, is_active FROM customers
-       WHERE google_id = $1 OR lower(email) = $2
-       ORDER BY CASE WHEN google_id = $1 THEN 0 ELSE 1 END
-       LIMIT 1`,
-      [googleId, email],
-    )
+    // Ensure DB table exists (migration may not have been run)
+    try {
+      await ensureCustomersTable()
+    } catch (tableError) {
+      console.error('[google] ensureCustomersTable failed', tableError)
+      return loginError(
+        appUrl,
+        'Datenbankfehler: customers-Tabelle konnte nicht erstellt werden. Prüfen Sie DATABASE_URL.',
+      )
+    }
+
+    let customerResult
+    try {
+      customerResult = await neonQuery<{
+        id: string
+        email: string
+        is_active: boolean
+      }>(
+        `SELECT id, email, is_active FROM customers
+         WHERE google_id = $1 OR lower(email) = $2
+         ORDER BY CASE WHEN google_id = $1 THEN 0 ELSE 1 END
+         LIMIT 1`,
+        [googleId, email],
+      )
+    } catch (dbError: any) {
+      console.error('[google] customer lookup failed', dbError)
+      return loginError(
+        appUrl,
+        `Datenbankfehler beim Laden des Kunden: ${dbError?.message || 'unbekannt'}`,
+      )
+    }
 
     let customer = customerResult.rows[0]
 
     if (customer) {
       if (!customer.is_active) {
-        return NextResponse.redirect(
-          `${appUrl}/login?error=${encodeURIComponent('Ihr Konto ist deaktiviert')}`,
-        )
+        return loginError(appUrl, 'Ihr Konto ist deaktiviert')
       }
 
-      await neonQuery(
-        `UPDATE customers
-         SET google_id = COALESCE(google_id, $1),
-             auth_provider = CASE WHEN auth_provider = 'email' THEN 'google' ELSE auth_provider END,
-             first_name = COALESCE(first_name, $2),
-             last_name = COALESCE(last_name, $3),
-             full_name = COALESCE(full_name, $4),
-             updated_at = NOW()
-         WHERE id = $5`,
-        [googleId, firstName, lastName, fullName, customer.id],
-      )
+      try {
+        await neonQuery(
+          `UPDATE customers
+           SET google_id = COALESCE(google_id, $1),
+               auth_provider = CASE WHEN auth_provider = 'email' THEN 'google' ELSE auth_provider END,
+               first_name = COALESCE(first_name, $2),
+               last_name = COALESCE(last_name, $3),
+               full_name = COALESCE(full_name, $4),
+               updated_at = NOW()
+           WHERE id = $5`,
+          [googleId, firstName, lastName, fullName, customer.id],
+        )
+      } catch (dbError: any) {
+        console.error('[google] customer update failed', dbError)
+        return loginError(
+          appUrl,
+          `Datenbankfehler beim Aktualisieren: ${dbError?.message || 'unbekannt'}`,
+        )
+      }
     } else {
-      const inserted = await neonQuery<{ id: string; email: string }>(
-        `INSERT INTO customers (email, google_id, first_name, last_name, full_name, auth_provider, password_hash)
-         VALUES ($1, $2, $3, $4, $5, 'google', NULL)
-         RETURNING id, email`,
-        [email, googleId, firstName, lastName, fullName],
-      )
-      customer = inserted.rows[0] as {
-        id: string
-        email: string
-        is_active: boolean
+      try {
+        const inserted = await neonQuery<{ id: string; email: string }>(
+          `INSERT INTO customers (email, google_id, first_name, last_name, full_name, auth_provider, password_hash)
+           VALUES ($1, $2, $3, $4, $5, 'google', NULL)
+           RETURNING id, email`,
+          [email, googleId, firstName, lastName, fullName],
+        )
+        customer = inserted.rows[0] as {
+          id: string
+          email: string
+          is_active: boolean
+        }
+      } catch (dbError: any) {
+        console.error('[google] customer insert failed', dbError)
+        return loginError(
+          appUrl,
+          `Datenbankfehler beim Anlegen des Kunden: ${dbError?.message || 'unbekannt'}`,
+        )
       }
     }
 
     if (!customer) {
-      return NextResponse.redirect(
-        `${appUrl}/login?error=${encodeURIComponent(
-          'Konto konnte nicht erstellt werden',
-        )}`,
-      )
+      return loginError(appUrl, 'Konto konnte nicht erstellt werden')
     }
 
     const response = NextResponse.redirect(`${appUrl}${returnTo}`)
@@ -177,10 +221,11 @@ export async function GET(request: NextRequest) {
       customerSessionCookieOptions(createCustomerSessionToken(customer)),
     )
     return response
-  } catch (error) {
+  } catch (error: any) {
     console.error('[google] callback error:', error)
-    return NextResponse.redirect(
-      `${appUrl}/login?error=${encodeURIComponent('Google-Anmeldung fehlgeschlagen')}`,
+    return loginError(
+      appUrl,
+      `Google-Anmeldung fehlgeschlagen: ${error?.message || 'Unbekannter Fehler'}`,
     )
   }
 }
