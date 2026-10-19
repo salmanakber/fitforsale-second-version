@@ -1,5 +1,7 @@
 import { neonQuery } from '@/lib/db'
 
+
+// TODO: Add a way to reorder groups
 let ensured = false
 
 export async function ensureQuizGroupsTable(): Promise<void> {
