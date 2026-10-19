@@ -1,9 +1,8 @@
-'use server';
-
-import { createServerClient, createClient } from '@/lib/neon-supabase-compat'
+import { createServerClient } from '@/lib/neon-supabase-compat'
 import { neonQuery } from '@/lib/db'
-import { cookies } from 'next/headers';
-import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers'
+import { NextRequest, NextResponse } from 'next/server'
+import { ensureQuizGroupsTable } from '@/lib/ensure-quiz-groups'
 
 async function getSupabaseClient(isServerAction = false) {
   const cookieStore = await cookies();
@@ -94,6 +93,25 @@ export async function POST(request: NextRequest) {
     );
 
     const { question_text, question_type, options, group_code, group_name, subgroup_code, subgroup_name } = await request.json();
+
+    await ensureQuizGroupsTable()
+
+    // Ensure group exists in quiz_groups when assigned
+    if (group_code) {
+      const maxGroupOrder = await neonQuery<{ max: number | null }>(
+        `SELECT MAX(order_index) AS max FROM quiz_groups`,
+      )
+      await neonQuery(
+        `INSERT INTO quiz_groups (code, name, order_index)
+         VALUES ($1, $2, $3)
+         ON CONFLICT (code) DO UPDATE SET name = COALESCE(EXCLUDED.name, quiz_groups.name)`,
+        [
+          group_code,
+          group_name || group_code,
+          (maxGroupOrder.rows[0]?.max ?? -1) + 1,
+        ],
+      )
+    }
 
     // Get max order_index
     const { data: maxOrder } = await supabase
