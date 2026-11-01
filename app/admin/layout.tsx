@@ -94,7 +94,7 @@ export default function AdminLayout({
             <Loader2 className="h-10 w-10 animate-spin text-white" />
           </div>
           <p className="animate-pulse text-xs font-bold tracking-[0.2em] text-blue-950 uppercase">
-            Fit4Sale Admin
+            FitforSale Admin
           </p>
         </div>
       </div>
@@ -151,7 +151,7 @@ export default function AdminLayout({
                 F4S
               </div>
               <div className="leading-none">
-                <p className="text-base font-extrabold tracking-tight text-white">Fit<span className="text-blue-400">4</span>Sale</p>
+                <p className="text-base font-extrabold tracking-tight text-white"><span className="text-blue-400">Fit</span>forSale</p>
                 <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-500">Admin Konsole</p>
               </div>
             </div>
@@ -249,7 +249,7 @@ export default function AdminLayout({
               </div>
               <div className="overflow-hidden">
                 <p className="truncate text-sm font-medium text-white">Administrator</p>
-                <p className="truncate text-xs text-slate-500">Fit4Sale System</p>
+                <p className="truncate text-xs text-slate-500">FitforSale System</p>
               </div>
             </div>
           )}
@@ -290,7 +290,7 @@ export default function AdminLayout({
           <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(true)}>
             <Menu className="h-6 w-6 text-slate-700" />
           </Button>
-          <span className="font-bold text-blue-950">Fit4Sale Admin</span>
+          <span className="font-bold text-blue-950">FitforSale Admin</span>
         </div>
         <div className="h-8 w-8 rounded-full bg-blue-950 flex items-center justify-center">
           <span className="text-xs text-white font-bold">A</span>

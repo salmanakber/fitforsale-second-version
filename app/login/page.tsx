@@ -103,10 +103,7 @@ function LoginForm() {
           </div>
           <div className="leading-none">
             <p className="text-xl font-extrabold tracking-tight">
-              Fit<span className="text-blue-400">4</span>Sale
-            </p>
-            <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-400">
-              Sales-Check Portal
+              <span className="text-blue-400">Fit</span>forSale
             </p>
           </div>
         </div>
@@ -117,7 +114,7 @@ function LoginForm() {
             Persönliche Auswertung in wenigen Minuten
           </div>
           <h2 className="text-4xl font-bold leading-tight tracking-tight">
-            Willkommen zum Fit4Sale Sales-Check
+            Willkommen bei FitforSale
           </h2>
           <p className="text-base leading-relaxed text-slate-300">
             Melden Sie sich an, um den Fragebogen zu starten und Ihre Auswertung
@@ -138,7 +135,7 @@ function LoginForm() {
         </div>
 
         <p className="relative z-20 text-xs text-slate-500">
-          KMU-Beratungen · Fit4Sale
+          KMU-Beratungen · FitforSale
         </p>
       </div>
 
@@ -156,7 +153,7 @@ function LoginForm() {
             </div>
             <h1 className="text-3xl font-bold tracking-tight text-blue-950">Anmelden</h1>
             <p className="text-slate-500">
-              Bitte melden Sie sich an, bevor Sie den Sales-Check starten.
+              Bitte melden Sie sich an, um fortzufahren.
             </p>
           </div>
 

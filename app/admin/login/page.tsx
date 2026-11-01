@@ -79,7 +79,7 @@ export default function AdminLoginPage() {
         <div className="relative z-20 flex items-center gap-3 text-lg font-medium">
           <div className="flex size-11 items-center justify-center rounded-2xl bg-blue-600 text-sm font-black tracking-tight text-white">F4S</div>
           <div className="leading-none">
-            <p className="text-xl font-extrabold tracking-tight">Fit<span className="text-blue-400">4</span>Sale</p>
+            <p className="text-xl font-extrabold tracking-tight"><span className="text-blue-400">Fit</span>forSale</p>
             <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-400">Admin Konsole</p>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function AdminLoginPage() {
             {/* Mobile Logo (only visible on small screens) */}
             <div className="mb-4 flex items-center justify-center gap-2 lg:hidden">
               <div className="flex size-10 items-center justify-center rounded-xl bg-blue-600 text-xs font-black tracking-tight text-white">F4S</div>
-              <p className="text-lg font-extrabold tracking-tight text-blue-950">Fit<span className="text-blue-600">4</span>Sale</p>
+              <p className="text-lg font-extrabold tracking-tight text-blue-950"><span className="text-blue-600">Fit</span>forSale</p>
             </div>
 
             <h1 className="text-2xl font-bold tracking-tight text-blue-950">
